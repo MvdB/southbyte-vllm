@@ -73,6 +73,10 @@ llm:
     hf_repo: Aleph-Alpha/Kolibri-1
     release_date: 2026-10
     license: apache-2.0
+  - name: Kolibri-1.1
+    hf_repo: Aleph-Alpha/Kolibri-1.1
+    release_date: 2026-11
+    license: apache-2.0
   - name: LFM2.5-8B-A1B
     hf_repo: LiquidAI/LFM2.5-8B-A1B
     release_date: 2026-05
