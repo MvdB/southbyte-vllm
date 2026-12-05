@@ -318,6 +318,14 @@ llm:
     hf_repo: Qwen/Qwen3.6-27B
     release_date: 2026-04
     license: apache-2.0
+  - name: Qwen4-35B-A3B
+    hf_repo: Qwen/Qwen4-35B-A3B
+    release_date: 2026-12
+    license: apache-2.0
+  - name: Qwen4-35B-A3B-FP8
+    hf_repo: Qwen/Qwen4-35B-A3B
+    release_date: 2026-12
+    license: apache-2.0
   - name: Qwen3.8-27B-FP8
     hf_repo: Qwen/Qwen3.8-27B
     release_date: 2026-08

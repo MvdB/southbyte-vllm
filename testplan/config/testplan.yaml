@@ -1417,6 +1417,27 @@ models:
     # Leerzeichen.
     vllm_extra_args: '--speculative-config {"method":"mtp","num_speculative_tokens":3}'
     notes: "2026-08-19 gemessen: 23,12 tok/s gegen 11,05 ohne Spekulation (Faktor 2,09), aber TTFT 1,66 s gegen 0,19 s. Drei Spekulationstoken laut Rezept. Veroeffentlichte Akzeptanzraten gelten fuer andere Builds (unsloth 0,788, Inferact 0,897, 1x5090 0,754), der RedHatAI-Checkpoint ist dort nicht gemessen. 2026-08-21 richtiggestellt: die Erwartung, dass die TTFT-Schwellen reissen, war falsch. Sie liegen bei 500 ms (p50) und 2000 ms (p95); gemessen wurden 274 und 312 ms. Weder hier noch bei Muse-Glimmer-NVFP4-DFlash (245/252 ms) sind sie je gerissen. Beide Spekulationszeilen hingen allein am Durchsatz, und der stammte aus dem kaputten Chunk-Zaehler in evaluators/performance.py."
+  - name: "Qwen4-35B-A3B"
+    profile: "Qwen--Qwen4-35B-A3B"
+    machine: "machine_b"
+    tags: ["cohort_2026_12", "moe", "instruct", "reasoning", "bf16", "long_context"]
+    active: false   # laeuft gezielt ueber --models
+    params_b: 35
+    system_prompt: *default_system_prompt
+    # Kein eigenes Sampling: generation_config (temperature 1.0, top_p 0.95,
+    # top_k 20) entspricht der Empfehlung der Modellkarte fuer den Denkmodus,
+    # reasoning_effort bleibt auf dem Standard high — wie bei den Qwen3.8-Zeilen.
+    notes: "2026-12-04 angelegt. Rezept recipes.vllm.ai/Qwen/Qwen4-35B-A3B (dgx_spark_gb10, bf16), Image vllm/vllm-openai:qwen4. PASST NICHT: Start 04.12. 23:37 mit GPU-Anteil 0,66, eager, leerem Seitencache und 117 GB frei; nach gut zwei Minuten Laden MemAvailable 3,7 GB, vom Speicherwaechter abgeschossen. 72,7 GB GPU plus 41 GB N-Gram-Tabelle im Hauptspeicher sind auf dem GB10 derselbe Speicher; das Rezept nennt fuer den GB10 nur die FP8-Fassung als passend. Gemessen wurde stattdessen Qwen4-35B-A3B-FP8."
+
+  - name: "Qwen4-35B-A3B-FP8"
+    profile: "Qwen--Qwen4-35B-A3B-FP8"
+    machine: "machine_b"
+    tags: ["cohort_2026_12", "moe", "instruct", "reasoning", "fp8", "long_context"]
+    active: false   # laeuft gezielt ueber --models
+    params_b: 35
+    system_prompt: *default_system_prompt
+    notes: "2026-12-04 angelegt als Rueckfall fuer BF16. Rezept recipes.vllm.ai/Qwen/Qwen4-35B-A3B (dgx_spark_gb10, Standardvariante fp8), Image vllm/vllm-openai:qwen4; Sampling wie die BF16-Zeile. Abweichungen vom Rezept: GPU-Anteil 0,65 statt 0,75 (sonst neben 20,5 GB N-Gram-Tabelle nur wenige GB frei), Kontext 65536 statt auto. GEMESSEN Lauf 2026-12-04_2315 (Judge claude-sonnet-5): 70/98 = 71 %, 5 K.O., WARN, Halluzinationsquote 15 %, 39,5 tok/s (MTP), TTFT p50 168 ms, 114 min; mindestens 37 GB frei."
+
   - name: "Granite-4.2-3B-NVFP4"
     profile: "ibm-granite--granite-4.2-3b-nvfp4"
     machine: "machine_b"
