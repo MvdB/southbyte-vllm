@@ -68,16 +68,13 @@ llm:
     release_date: 2026-04
     license: apache-2.0
   # Fuer quantisierte Spiegel zeigt hf_repo aufs offizielle Basis-Repo:
-  # primitive-ai/Kolibri-1-NVFP4 ist die NVFP4-Fassung von Aleph-Alpha/Kolibri-1.
-  - name: Kolibri-1-NVFP4-32k
-    hf_repo: Aleph-Alpha/Kolibri-1
+  # primitive-ai/Kolibri-1-NVFP4 ist die NVFP4-Fassung von Aleph-Alpha/Bienenelfe-1
+  # (bis Dezember 2026 Kolibri-1; Aleph Alpha hat die Familie umbenannt).
+  - name: Bienenelfe-1-NVFP4-32k
+    hf_repo: Aleph-Alpha/Bienenelfe-1
     release_date: 2026-10
     license: apache-2.0
-  # Kolibri-1.1 heisst seit Dezember 2026 Bienenelfe-1.1 (gleiche Gewichte).
-  - name: Kolibri-1.1
-    hf_repo: Aleph-Alpha/Kolibri-1.1
-    release_date: 2026-11
-    license: apache-2.0
+  # Bis Dezember 2026 Kolibri-1.1 (gleiche Gewichte).
   - name: Bienenelfe-1.1
     hf_repo: Aleph-Alpha/Bienenelfe-1.1
     release_date: 2026-11
