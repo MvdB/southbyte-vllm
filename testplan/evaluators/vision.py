@@ -21,6 +21,7 @@ einer eigenen Kohorte — keine Zahl der LLM-Wertung aendert sich.
 
 from __future__ import annotations
 
+import html
 import re
 import unicodedata
 from pathlib import Path
@@ -117,6 +118,15 @@ _DET_LOSE = re.compile(r"(?:<\|det\|>)?[a-z_]+ \[\d+, ?\d+, ?\d+, ?\d+\](?:<\|/d
 _DOCTAGS_ORT = re.compile(r"<loc_\d+>")                                          # granite-docling
 _DOCTAGS_ZEILE = re.compile(r"</(?:text|title|section_header_level_\d|caption|footnote|"
                             r"page_header|page_footer|list_item|paragraph|formula|code)>")
+# granite-docling-v2 (DocLang): Ortstoken als <location value="N"/>, Elemente enden mit
+# eigenem Schlusstag, Tabellen in OTSL (<fcel/> Zelle, <nl/> Zeilenende), <ldiv/> trennt
+# Listeneintraege. Bild-Labels stehen als <label value="…"> im Kopf und sind kein Seitentext.
+_DOCLANG_ORT = re.compile(r'<location value="\d+"/>')
+_DOCLANG_LABEL = re.compile(r'<label value="[^"]*">')
+_DOCLANG_ZEILE = re.compile(r"</(?:text|heading|field_heading|caption|footnote|page_header|page_footer|"
+                            r"formula|code|field_item|picture|table|list|group|content|summary)>"
+                            r"|<nl/>|<ldiv/>|<page_break>")
+_DOCLANG_ZELLE = re.compile(r"<(?:fcel|ecel|ched|rhed|srow|lcel|ucel|xcel|corn)/>")
 _TAG = re.compile(r"</?[a-zA-Z_][\w-]*(?:\s[^<>]*)?>")
 _MD_KOPF = re.compile(r"(?m)^\s{0,3}#{1,6}\s+")
 _MD_BETONT = re.compile(r"(\*\*|__|\*|`)(.+?)\1", re.S)
@@ -177,6 +187,8 @@ def ausgabe_zu_text(text: str, form: str = "text") -> str:
       unlimited_ocr2 Unlimited-OCR-2: Blockkoepfe (<BLOCK>label[<LEVELn>][bbox]<FORK>) weg,
                      <PAGE>/<MERGE> zu Zeilen, HTML-Tabellen zu Text
       doctags        granite-docling: <loc_N> weg, je Element eine Zeile, Tags weg
+      doclang        granite-docling-v2: <location value=N/> und Bild-Labels weg, je Element
+                     eine Zeile, OTSL-Zellen zu Leerzeichen, Tags weg
     Das ist Nachbearbeitung der Form, nicht des Inhalts: Zeichen innerhalb des
     gelesenen Textes bleiben, wie das Modell sie geschrieben hat.
     """
@@ -196,11 +208,21 @@ def ausgabe_zu_text(text: str, form: str = "text") -> str:
         t = _UOCR2_REST.sub("\n", t)
         t = _HTML_TAG.sub(" ", _HTML_ZEILE.sub("\n", t))
         t = re.sub(r"[ \t]{2,}", " ", t)  # aus </td><td> entstehen sonst zwei Leerzeichen
+    elif form == "doclang":
+        t = _DOCLANG_LABEL.sub("", _DOCLANG_ORT.sub("", t))
+        # Textinhalt steht oft in CDATA; Huelle weg (auch ohne Schluss bei Budgetende),
+        # ausserhalb davon sind <, > und & als XML-Entitaeten geschrieben.
+        t = re.sub(r"<!\[CDATA\[(.*?)(?:\]\]>|$)", lambda m: m.group(1).replace("<", "\x00"), t, flags=re.S)
+        t = _DOCLANG_ZELLE.sub(" ", _DOCLANG_ZEILE.sub("\n", t))
+        t = re.sub(r"<[a-zA-Z_][\w-]*(?:\s[^<>]*)?/>", "", t)   # sonstige leere Tags
+        t = _TAG.sub("", t)
+        t = html.unescape(t).replace("\x00", "<")
+        t = re.sub(r"[ \t]{2,}", " ", t)
     elif form == "doctags":
         t = _DOCTAGS_ZEILE.sub("\n", _DOCTAGS_ORT.sub("", t))
         t = _TAG.sub("", t)
     elif form != "markdown":
-        raise ValueError(f"unbekanntes Ausgabeformat '{form}' (text|markdown|parse|unlimited_ocr|unlimited_ocr2|doctags)")
+        raise ValueError(f"unbekanntes Ausgabeformat '{form}' (text|markdown|parse|unlimited_ocr|unlimited_ocr2|doctags|doclang)")
     t = _SPEZIAL.sub("", t)
     t = _MD_BETONT.sub(r"\2", _MD_KOPF.sub("", t))
     zeilen = [z.strip() for z in t.replace("\r\n", "\n").split("\n")]
