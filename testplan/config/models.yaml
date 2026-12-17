@@ -73,9 +73,18 @@ llm:
     hf_repo: Aleph-Alpha/Kolibri-1
     release_date: 2026-10
     license: apache-2.0
+  # Kolibri-1.1 heisst seit Dezember 2026 Bienenelfe-1.1 (gleiche Gewichte).
   - name: Kolibri-1.1
     hf_repo: Aleph-Alpha/Kolibri-1.1
     release_date: 2026-11
+    license: apache-2.0
+  - name: Bienenelfe-1.1
+    hf_repo: Aleph-Alpha/Bienenelfe-1.1
+    release_date: 2026-11
+    license: apache-2.0
+  - name: Bienenelfe-Mini
+    hf_repo: Aleph-Alpha/Bienenelfe-Mini
+    release_date: 2026-12
     license: apache-2.0
   - name: LFM2.5-8B-A1B
     hf_repo: LiquidAI/LFM2.5-8B-A1B
@@ -495,6 +504,11 @@ image:
     hf_repo: ideogram-ai/ideogram-4-nf4
     release_date: 2026-06
     license: ideogram-4-non-commercial
+  - name: Ideogram-4.6-dev
+    hf_repo: ideogram-ai/Ideogram-4.6-dev
+    release_date: 2026-12
+    # Ideogram Non-Commercial Model Agreement, Stand 09.12.2026.
+    license: ideogram-4-6-non-commercial
   - name: HiDream-O1-Image-Dev
     hf_repo: HiDream-ai/HiDream-O1-Image-Dev-2604
     release_date: 2026-05
