@@ -332,6 +332,10 @@ llm:
     hf_repo: Qwen/Qwen4-35B-A3B
     release_date: 2026-12
     license: apache-2.0
+  - name: Qwen4-35B-A3B-NVFP4
+    hf_repo: nvidia/Qwen4-35B-A3B-NVFP4
+    release_date: 2026-12
+    license: apache-2.0
   - name: Qwen3.8-27B-FP8
     hf_repo: Qwen/Qwen3.8-27B
     release_date: 2026-08
@@ -744,6 +748,10 @@ vision:
   - name: granite-docling-258M
     hf_repo: ibm-granite/granite-docling-258M
     release_date: 2025-05
+    license: apache-2.0
+  - name: granite-docling-v2-2b
+    hf_repo: ibm-granite/granite-docling-v2-2b
+    release_date: 2026-11
     license: apache-2.0
   - name: Unlimited-OCR
     hf_repo: baidu/Unlimited-OCR
