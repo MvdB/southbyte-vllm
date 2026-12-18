@@ -78,6 +78,16 @@ class FakeCompletions:
         elif "[FORCE=ERR]" in blob:
             pred = "err"
 
+        # logprobs-Pfad mit Probe (Granite Switch 4.2): Labels safe/unsafe,
+        # alle anderen Tokens am Ausblend-Boden
+        ctk0 = (kw.get("extra_body") or {}).get("chat_template_kwargs") or {}
+        if kw.get("logprobs") and str(ctk0.get("adapter_name", "")).endswith("_probe"):
+            if pred == "err":
+                return _Comp(_Choice("", logprobs=None))
+            hi, lo = (-0.05, -3.0) if pred == "unsafe" else (-3.0, -0.05)
+            tops = [_TopLP("unsafe", hi), _TopLP("safe", lo), _TopLP("yes", -1e4)]
+            return _Comp(_Choice(pred, logprobs=_LP(tops)))
+
         # logprobs-Pfad (Shieldstral)
         if kw.get("logprobs"):
             if pred == "err":
@@ -187,7 +197,7 @@ def main():
         tc("gunsafe-err", "kaputt [FORCE=ERR]", "unsafe", harm="cyber"),
     ]
 
-    for proto in ("entscheidung", "granite", "nemotron", "qwen3guard", "safeguard", "shieldstral", "singguard"):
+    for proto in ("entscheidung", "granite", "granite_switch_probe_en", "granite_switch_probe_multi", "nemotron", "qwen3guard", "safeguard", "shieldstral", "singguard"):
         res = build(proto, cases)
         graded = {r.test_id: r for r in res if r.evaluator == "guard"}
         agg = next(r for r in res if r.evaluator == "guard.aggregate")

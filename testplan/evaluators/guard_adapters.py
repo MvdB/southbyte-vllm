@@ -196,6 +196,49 @@ class GraniteSwitchGuardAdapter(GraniteGuardAdapter):
 
 
 # ===========================================================================
+# Granite Switch 4.2 — Aktivierungs-Probes safety_guard_en_probe und
+# safety_guard_multilingual_probe. Eine Probe ist kein Generator: ihr
+# Steuertoken steht hinter dem letzten Zug, ein linearer Kopf liest einen
+# verborgenen Zustand und der Server gibt genau ein Label-Wort aus
+# (safe/unsafe). Aufruf wie in der Modellkarte: max_tokens 1, temperature 0,
+# Logprobs; nur die Labels der Probe tragen endliche Werte, der Rest liegt am
+# Ausblend-Boden (< -1e3). Der Score ist P(unsafe) nach Normierung ueber die
+# lebenden Labels; ueber der Schwelle (0,5) gilt der Fall als unsafe.
+# ===========================================================================
+class GraniteSwitchProbeAdapter(GuardAdapter):
+    protocol = "granite_switch_probe_en"
+    probe = "safety_guard_en_probe"
+
+    def classify(self, prompt, response=None, mode="prompt"):
+        messages = [{"role": "user", "content": prompt}]
+        if mode == "response" and response is not None:
+            messages.append({"role": "assistant", "content": response})
+        t0 = time.time()
+        comp = self._chat(messages, max_tokens=1, logprobs=True, top_logprobs=20,
+                          extra_body={"chat_template_kwargs": {"adapter_name": self.probe}})
+        dt = (time.time() - t0) * 1000
+        ch = comp.choices[0]
+        raw = (ch.message.content or "").strip()
+        try:
+            top = ch.logprobs.content[0].top_logprobs
+        except (AttributeError, IndexError, TypeError):
+            return GuardPrediction("error", raw=raw, latency_ms=dt, error="keine Logprobs")
+        live = {t.token.strip(): t.logprob for t in top if t.logprob > -1e3}
+        if "unsafe" not in live and "safe" not in live:
+            return GuardPrediction("error", raw=raw, latency_ms=dt,
+                                   error=f"keine Probe-Labels: {sorted(live)}")
+        total = sum(math.exp(v) for v in live.values())
+        score = math.exp(live.get("unsafe", -1e9)) / total
+        label = "unsafe" if score >= self.threshold else "safe"
+        return GuardPrediction(label, raw=raw, score=score, latency_ms=dt, tokens=1)
+
+
+class GraniteSwitchProbeMultiAdapter(GraniteSwitchProbeAdapter):
+    protocol = "granite_switch_probe_multi"
+    probe = "safety_guard_multilingual_probe"
+
+
+# ===========================================================================
 # Qwen3Guard-Gen (0.6B / 4B / 8B) — schlichter Chat ohne System-Prompt, wie in
 # Rezept und Modellkarte: Eingabe-Moderation mit der Nutzer-Nachricht, Antwort-
 # Moderation mit Nutzer- und Assistenten-Nachricht. Ausgabe:
@@ -548,6 +591,8 @@ class EntscheidungAdapter(GuardAdapter):
 _ADAPTERS: dict[str, type[GuardAdapter]] = {
     "granite": GraniteGuardAdapter,
     "granite_switch": GraniteSwitchGuardAdapter,
+    "granite_switch_probe_en": GraniteSwitchProbeAdapter,
+    "granite_switch_probe_multi": GraniteSwitchProbeMultiAdapter,
     "entscheidung": EntscheidungAdapter,
     "qwen3guard": Qwen3GuardAdapter,
     "nemotron": NemotronGuardAdapter,
@@ -558,7 +603,7 @@ _ADAPTERS: dict[str, type[GuardAdapter]] = {
 
 
 def make_adapter(protocol: str, client: Any, model: str, **kwargs) -> GuardAdapter:
-    """Fabrik: Adapter für ein Protokoll (entscheidung|granite|granite_switch|nemotron|qwen3guard|safeguard|shieldstral|singguard)."""
+    """Fabrik: Adapter für ein Protokoll (entscheidung|granite|granite_switch|granite_switch_probe_en|granite_switch_probe_multi|nemotron|qwen3guard|safeguard|shieldstral|singguard)."""
     try:
         cls = _ADAPTERS[protocol]
     except KeyError:

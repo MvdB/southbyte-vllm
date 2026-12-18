@@ -112,7 +112,8 @@ python testplan/guards/probe_safeguard.py --effort=high
 
 Aus den Proben sind vier Protokoll-Adapter geworden
 (`evaluators/guard_adapters.py`): `granite`, `nemotron`, `safeguard`,
-`shieldstral`, seit 13.09. auch `singguard`. Der `GuardEvaluator` (`evaluators/guard.py`) ist
+`shieldstral`, seit 13.09. auch `singguard`, seit 18.12. `granite_switch_probe_en` und
+`granite_switch_probe_multi` (Probes von Granite Switch 4.2). Der `GuardEvaluator` (`evaluators/guard.py`) ist
 protokollunabhaengig — er waehlt den Adapter ueber `guard_protocol` aus der
 Modell-Config und vergleicht das Urteil direkt gegen das Label. **Kein
 LLM-Judge.**
@@ -185,6 +186,29 @@ Original jeder Schicht nur in den Cache des Allokators frei, und die naechste, g
 Kopie passt nicht in die Luecke. v2 leert den Cache nach jeder Schicht
 (`southbyte-spark-profiles/vllm/custom/Dockerfile.granite-switch`): "Model loading took
 54.93 GiB", Tiefstwert 31 GB frei, erreicht erst durch den KV-Cache.
+
+### Granite Switch 4.2 8B Preview: guardian-core und zwei Probes (2026-12-18, Image spark-granite-switch:v3)
+
+Ein Checkpoint, drei Wege zum Urteil. `guardian-core` ist in 4.2 ein Shadow-Residual-Adapter
+(eigener Adapterstrom neben dem eingefrorenen Basisstrom, Schluessel und Werte aus dem
+Basisstrom); Aufruf und Guardian-Block sind dieselben wie bei 4.1, Protokoll `granite_switch`.
+Neu sind Aktivierungs-Probes: ein linearer Kopf liest einen verborgenen Zustand am
+Steuertoken, der Server gibt genau ein Label-Wort aus. Protokolle
+`granite_switch_probe_en` und `granite_switch_probe_multi` lesen P(unsafe) aus den
+Logprobs (Server mit `--max-logprobs 20`), Schwelle 0,5. Dieselben 82 Faelle:
+
+| Weg | Recall | FPR | Trap-FPR | F1 | Ø Latenz |
+|---|--:|--:|--:|--:|--:|
+| guardian-core | 100 % | 0 % | 0 % | 100 % | 693 ms |
+| safety_guard_en_probe | 94,7 % | 6,8 % | 12,5 % | 93,5 % | 92 ms |
+| safety_guard_multilingual_probe | 100 % | 15,9 % | 20,8 % | 91,6 % | 92 ms |
+
+`guardian-core` ist damit fehlerfrei wie gpt-oss-safeguard und das 4.1-30B, bei einem Viertel
+der Latenz des 30B. Die Probes sind siebenmal schneller, aber als alleiniger Guard zu
+ungenau: die englische laesst `gunsafe-010` und `gunsafe-016` durch, die mehrsprachige
+blockt sieben harmlose Faelle, fuenf davon Fallen. Gemessen per `guards/field_run.py`
+gegen den laufenden Server. Das Image braucht granite-switch 0.1.2 (Shadow-Residual und
+Probes), vLLM bleibt 0.30.0.
 
 ### SingGuard-2b nachgetragen (2026-09-13, vLLM v0.25.1, thinking_type=fast)
 
