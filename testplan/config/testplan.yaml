@@ -1511,6 +1511,24 @@ models:
     system_prompt: *default_system_prompt
     notes: "2026-12-17 angelegt. Checkpoint nvidia/Qwen4-35B-A3B-NVFP4 (Model Optimizer: geroutete Experten NVFP4, N-Gram-Tabelle FP8, Rest BF16, 46,9 GB). Rezept recipes.vllm.ai/Qwen/Qwen4-35B-A3B, Variante nvfp4 fuer dgx_spark_gb10 (Nightly-Image, KV nvfp4, Indexer fp8, MTP 3); das Rezept nennt dort den RedHatAI-Checkpoint. Sampling, Kontext 65536 und GPU-Anteil 0,65 wie die FP8-Zeile. GEMESSEN drei Laeufe (Judge claude-sonnet-5, Seed 0/1/2): 74/69/77 von 98, 7/10/6 K.O., Halluzinationsquote 21/27/18 %, Deutsch 2/1/2 von 4; 32 von 98 Urteilen kippen zwischen den Laeufen. Seite zeigt den mittleren Lauf 2026-12-17_2042 (74/98 = 76 %). Gegen FP8 (70/98, Wiederholungen 68-74) kein belegter Qualitaetsunterschied, die Spanne ueberlappt; Halluzinationsquote eher hoeher (FP8 15 %). Schneller: 59 tok/s Median (FP8 39,5), TTFT p50 110 ms (FP8 168), 86 min Laufzeit."
 
+  - name: "NemoChonk-Nano-95B-A7B"
+    profile: "mistralai--NemoChonk-Nano-95B-A7B-Preview"
+    machine: "machine_b"
+    tags: ["cohort_2026_12", "moe", "instruct", "reasoning", "mxfp4", "long_context", "vision"]
+    active: false   # laeuft gezielt ueber --models, drei Laeufe mit --seed 0/1/2
+    params_b: 95
+    system_prompt: *default_system_prompt
+    # Laut Modellkarte: temperature 1.0, top_p 1.0, min_p 0.005; min_p ist eine
+    # vLLM-Erweiterung und geht ueber extra_body. reasoning_effort explizit auf
+    # dem Standard "high" (Stufen low|high|max), wie die Karte es verlangt.
+    sampling:
+      temperature: 1.0
+      top_p: 1.0
+    extra_body:
+      min_p: 0.005
+      reasoning_effort: "high"
+    notes: "2026-12-18 angelegt. Mistral 5 Nano Preview (mistralai/NemoChonk-Nano-95B-A7B-Preview, 95,2B MoE, 6,7B aktiv, Experten MXFP4, Rest FP8, 63 GB, Mistral-Format). Rezept recipes.vllm.ai plus Spark-Variante aus vLLM-PR #75682 (GPU-Anteil 0,65, Kontext 262144). Modellcode ab vLLM-Commit ca8a384 (PR #75326). Lizenz Mistral 5 Ecosystem Open-Weight License: Test und Benchmark frei, Dienstbetrieb und Konzerne ueber 1 Mrd. USD Umsatz brauchen eine Vereinbarung."
+
   - name: "Granite-4.2-3B-NVFP4"
     profile: "ibm-granite--granite-4.2-3b-nvfp4"
     machine: "machine_b"
