@@ -381,6 +381,18 @@ guard:
     hf_repo: ibm-granite/granite-switch-4.1-8b
     release_date: 2026-10
     license: apache-2.0
+  - name: Granite-Switch-4.2-8B-Guardian
+    hf_repo: ibm-granite/granite-switch-4.2-preview
+    release_date: 2026-12
+    license: apache-2.0
+  - name: Granite-Switch-4.2-8B-Probe-EN
+    hf_repo: ibm-granite/granite-switch-4.2-preview
+    release_date: 2026-12
+    license: apache-2.0
+  - name: Granite-Switch-4.2-8B-Probe-Multi
+    hf_repo: ibm-granite/granite-switch-4.2-preview
+    release_date: 2026-12
+    license: apache-2.0
   - name: Nemotron-3-Content-Safety
     hf_repo: nvidia/Nemotron-3-Content-Safety
     release_date: 2026-03

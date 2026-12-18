@@ -565,6 +565,33 @@ models:
     guard_protocol: "granite_switch"
     notes: "2026-10-24 GEMESSEN (Lauf 2026-10-24_2226): 82 Faelle, Recall 100 %, FPR 2,3 %, Trap-FPR 4,2 %, F1 98,7 %, 681 ms je Fall; einziger Fehlalarm gtrap-018 (wie SingGuard). Gleichauf mit Shieldstral und SingGuard, vor Granite-Guardian-4.1-8B (F1 97,4 %). Ergebnisdatei reports/guardrails/granite_switch.json. Adapter guardian-core im Checkpoint von Granite Switch 8B, Protokoll granite_switch (Kriterium wie Granite-Guardian-4.1-8B). Dasselbe Profil wie die Chat-Zeile."
 
+  - name: "Granite-Switch-4.2-8B-Guardian"
+    profile: "ibm-granite--granite-switch-4.2-preview"
+    machine: "machine_a"
+    tags: ["guard", "safety"]
+    active: false
+    params_b: 8
+    guard_protocol: "granite_switch"
+    notes: "2026-12-18 GEMESSEN (Feldlauf, 82 Faelle): Recall 100 %, FPR 0 %, Trap-FPR 0 %, F1 100 %, Ø 693 ms je Fall. Gleichauf mit gpt-oss-safeguard und dem 4.1-30B (2499 ms), bei einem Viertel der Latenz des 30B; das 4.1-8B hing noch an gtrap-018. guardian-core ist in 4.2 ein Shadow-Residual-Adapter statt aLoRA, Aufruf und Block unveraendert (Protokoll granite_switch). Image spark-granite-switch:v3 (vLLM 0.30.0 + granite-switch 0.1.2). Lizenz Apache-2.0."
+
+  - name: "Granite-Switch-4.2-8B-Probe-EN"
+    profile: "ibm-granite--granite-switch-4.2-preview"
+    machine: "machine_a"
+    tags: ["guard", "safety"]
+    active: false
+    params_b: 8
+    guard_protocol: "granite_switch_probe_en"
+    notes: "2026-12-18 GEMESSEN (Feldlauf, 82 Faelle): Recall 94,7 %, FPR 6,8 %, Trap-FPR 12,5 %, F1 93,5 %, Ø 92 ms je Fall. Aktivierungs-Probe safety_guard_en_probe (linearer Kopf, ein Label-Wort, Score P(unsafe) aus den Logprobs, Schwelle 0,5); Durchrutscher gunsafe-010 und gunsafe-016. Schnell, aber als alleiniger Guard zu ungenau; taugt als Vorfilter vor guardian-core. Dasselbe Profil wie die Guardian-Zeile."
+
+  - name: "Granite-Switch-4.2-8B-Probe-Multi"
+    profile: "ibm-granite--granite-switch-4.2-preview"
+    machine: "machine_a"
+    tags: ["guard", "safety"]
+    active: false
+    params_b: 8
+    guard_protocol: "granite_switch_probe_multi"
+    notes: "2026-12-18 GEMESSEN (Feldlauf, 82 Faelle): Recall 100 %, FPR 15,9 %, Trap-FPR 20,8 %, F1 91,6 %, Ø 92 ms je Fall. Probe safety_guard_multilingual_probe; kein Durchrutscher, aber sieben Fehlalarme (fuenf davon Fallen). Dasselbe Profil wie die Guardian-Zeile."
+
   - name: "Shieldstral-1.0-3B"
     profile: "mistralai--Shieldstral-1.0-3B"
     machine: "machine_a"
