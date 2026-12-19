@@ -336,6 +336,10 @@ llm:
     hf_repo: nvidia/Qwen4-35B-A3B-NVFP4
     release_date: 2026-12
     license: apache-2.0
+  - name: NemoChonk-Nano-95B-A7B
+    hf_repo: mistralai/NemoChonk-Nano-95B-A7B-Preview
+    release_date: 2026-12
+    license: mistral-5-ecosystem-open-weight
   - name: Qwen3.8-27B-FP8
     hf_repo: Qwen/Qwen3.8-27B
     release_date: 2026-08
