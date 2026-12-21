@@ -96,5 +96,6 @@
   "Aleph-Alpha--Bienenelfe-Mini": "apache-2.0",
   "nvidia--Qwen4-35B-A3B-NVFP4": "apache-2.0",
   "ibm-granite--granite-switch-4.2-preview": "apache-2.0",
-  "mistralai--NemoChonk-Nano-95B-A7B-Preview": "mistral-5-ecosystem-open-weight-license"
+  "mistralai--NemoChonk-Nano-95B-A7B-Preview": "mistral-5-ecosystem-open-weight-license",
+  "meta-models--Muse-Glimmer-1.5-30B-NVFP4": "apache-2.0"
 }
