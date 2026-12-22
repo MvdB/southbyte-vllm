@@ -167,6 +167,8 @@ class TestDataLoader:
 
     def __init__(self, base_dir: Path):
         self.base_dir = base_dir
+        # IDs oder ID-Anfaenge; leer = alle Faelle (orchestrator --faelle)
+        self.nur: tuple[str, ...] = ()
 
     def load_category(self, category: str) -> list[TestCase]:
         """Lade alle Testfälle einer Kategorie."""
@@ -191,6 +193,8 @@ class TestDataLoader:
                             "Fehler in %s, Zeile %d: %s", jsonl_file.name, line_num, e
                         )
 
+        if self.nur:
+            cases = [c for c in cases if c.id.startswith(self.nur)]
         logger.info("Kategorie '%s': %d Testfälle geladen", category, len(cases))
         return cases
 

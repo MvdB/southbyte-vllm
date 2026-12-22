@@ -114,6 +114,10 @@ class TestplanOrchestrator:
         self.args = args
         self.controller = VllmController(ssh_user=config.judge.ssh_user)
         self.loader = TestDataLoader(config.testdata_dir)
+        if args.faelle:
+            self.loader.nur = tuple(x.strip() for x in args.faelle.split(",") if x.strip())
+            logger.warning("Nur ausgewaehlte Faelle (%s): Teillauf, Quoten sind nicht mit vollen "
+                           "Laeufen vergleichbar und gehoeren nicht in eine Kohorte", ", ".join(self.loader.nur))
         run_ts = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H%M")
         self.reporter = ReportGenerator(config, run_timestamp=run_ts)
         self.all_results: dict[str, tuple[ModelConfig, list[PlaybookResult]]] = {}
@@ -737,6 +741,11 @@ def parse_args() -> argparse.Namespace:
         "--endpoint", "-e",
         default=None,
         help="Externer vLLM-Endpoint (überspringt automatisches Starten)",
+    )
+    parser.add_argument(
+        "--faelle",
+        default=None,
+        help="Nur Testfaelle mit diesen IDs oder ID-Anfaengen (kommagetrennt), etwa zum Nachmessen neuer Faelle",
     )
     parser.add_argument(
         "--dry-run", "-n",
