@@ -223,7 +223,7 @@ class CodeEvaluator(BaseEvaluator):
 
     def _parse_judge(self, judge_response: str) -> tuple[float, str]:
         """Parse Judge-Response."""
-        score, reasoning = parse_json_response(judge_response, default_score=3.0)
+        score, reasoning = parse_json_response(judge_response)
         return score / 5.0, reasoning
 
     def _determine_verdict(

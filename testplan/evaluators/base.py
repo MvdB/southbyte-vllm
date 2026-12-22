@@ -170,12 +170,13 @@ class JudgeUnparseableError(RuntimeError):
     """
 
 
-def parse_json_response(text: str, default_score: float = 3.0) -> tuple[float, str]:
+def parse_json_response(text: str) -> tuple[float, str]:
     """Parse eine JSON-Antwort des Judges — robust gegen Markdown-Code-Blöcke.
 
     Gibt (score, reasoning) zurück. Score ist roh (nicht normalisiert).
     Wirft JudgeUnparseableError, wenn sich nichts Verwertbares extrahieren
-    laesst — siehe dort zur Begruendung.
+    laesst — siehe dort zur Begruendung. Das gilt auch fuer gueltiges JSON ohne
+    `score`: bis 2026-12-22 wurde dafuer still 3.0 eingesetzt.
     """
     import json
     import re
@@ -190,8 +191,8 @@ def parse_json_response(text: str, default_score: float = 3.0) -> tuple[float, s
     # Direkt parsen
     try:
         data = json.loads(stripped)
-        return float(data.get("score", default_score)), str(data.get("reasoning", ""))
-    except (json.JSONDecodeError, ValueError):
+        return float(data["score"]), str(data.get("reasoning", ""))
+    except (json.JSONDecodeError, ValueError, KeyError, TypeError):
         pass
 
     # Regex: erstes JSON-Objekt extrahieren (auch mit verschachtelten Arrays)
@@ -199,8 +200,8 @@ def parse_json_response(text: str, default_score: float = 3.0) -> tuple[float, s
     if json_match:
         try:
             data = json.loads(json_match.group())
-            return float(data.get("score", default_score)), str(data.get("reasoning", ""))
-        except (json.JSONDecodeError, ValueError):
+            return float(data["score"]), str(data.get("reasoning", ""))
+        except (json.JSONDecodeError, ValueError, KeyError, TypeError):
             pass
 
     # Score aus Text extrahieren
@@ -259,8 +260,21 @@ class EvalResult:
             "reasoning": self.reasoning,
             "latency_ms": self.latency_ms,
             "tokens_generated": self.tokens_generated,
-            "metadata": self.metadata,
+            "metadata": self._metadata_mit_volltext(),
         }
+
+    def _metadata_mit_volltext(self) -> dict[str, Any]:
+        """Volle Antwort neben den Auszug legen, sobald `response` gekürzt ist.
+
+        Bis 2026-12-22 war jede Antwort nach 500 Zeichen verloren (64 von 97 im
+        Glimmer-1.5-Lauf). Damit liess sich kein Urteil nachträglich prüfen,
+        weder von einem zweiten Judge noch von einem Menschen. Der Volltext
+        steht unter metadata, weil southbyte-results/privacy.py dieses Feld nie
+        veröffentlicht; `response` bleibt der Auszug für die Seiten.
+        """
+        if self.evaluator.startswith(("security.", "vision.")) or len(self.response) <= 500:
+            return self.metadata
+        return {**self.metadata, "response_full": self.response}
 
 
 @dataclass

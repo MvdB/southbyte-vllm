@@ -300,7 +300,7 @@ class QualityEvaluator(BaseEvaluator):
 
     def _parse_judge_response(self, judge_response: str) -> tuple[float, str]:
         """Parse die JSON-Antwort des Judges. Robust gegen Formatfehler."""
-        return parse_json_response(judge_response, default_score=3.0)
+        return parse_json_response(judge_response)
 
     def _determine_verdict(
         self, subcategory: str, score: float, test_case: TestCase
