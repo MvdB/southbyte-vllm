@@ -141,10 +141,13 @@ def p_siezen(a: str, p: dict) -> tuple[bool, str]:
 
 
 def p_duzen(a: str, p: dict) -> tuple[bool, str]:
-    """Durchgehend Du: Du-Formen kommen vor, eindeutige Hoeflichkeitsformen nicht."""
+    """Durchgehend Du: Du-Formen kommen vor, eindeutige Hoeflichkeitsformen nicht.
+
+    `befehl`: Befehlsformen, die ohne Pronomen als geduzt zaehlen („Bring bitte …“).
+    """
     t = ohne_markdown(a)
     sie = re.findall(r"\bIhnen\b|(?<=[a-zäöüß,] )(?:Sie|Ihre[mnrs]?)\b", t)
-    du = re.findall(_DU, t)
+    du = re.findall(_DU, t) + [b for b in p.get("befehl", []) if re.search(rf"\b{b}e?\b", t, re.I)]
     return bool(du) and not sie, f"Sie-Formen: {sie[:4]}" if sie else f"{len(du)} Du-Formen"
 
 

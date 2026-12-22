@@ -8,6 +8,11 @@ Faellt ein Muster durch, ist der Fall oder der Pruefer falsch, nicht das Modell.
 
     python pruefe_deutsch.py              # nur die ausrechenbaren Punkte, kostenlos
     python pruefe_deutsch.py --judge      # dazu die Judge-Punkte, dreimal je Antwort
+
+Gespeicherte Antworten nach einer Aenderung an den Faellen neu bewerten, ohne das
+Modell noch einmal zu starten (schreibt nichts, zeigt nur den Vergleich):
+
+    python pruefe_deutsch.py --berichte reports/<lauf>/*.json
 """
 from __future__ import annotations
 
@@ -70,16 +75,47 @@ def pruefe(tc: TestCase, ev: DeutschEvaluator | None, durchgaenge: int) -> list[
     return maengel
 
 
+def neu_bewerten(berichte: list[Path], faelle: dict[str, TestCase], ev: DeutschEvaluator) -> int:
+    """Bewertet die gespeicherten Antworten mit dem heutigen Stand der Faelle."""
+    je_fall: dict[str, dict[str, str]] = collections.defaultdict(dict)
+    for datei in berichte:
+        rs = json.loads(datei.read_text(encoding="utf-8")).get("playbooks", {}).get("10_deutsch", {}).get("results", [])
+        rs = [r for r in rs if r["test_id"] in faelle and r["verdict"] != "error" and r["response"]]
+
+        def eins(r: dict) -> tuple[dict, str, list[dict]]:
+            v, _, punkte = ev.bewerte(faelle[r["test_id"]], (r.get("metadata") or {}).get("response_full") or r["response"])
+            return r, v.value, punkte
+
+        with concurrent.futures.ThreadPoolExecutor(6) as pool:
+            neu = list(pool.map(eins, rs))
+        name = datei.stem
+        print(f"\n== {datei.parent.name}/{name}: im Lauf {sum(r['verdict'] == 'pass' for r in rs)}, "
+              f"jetzt {sum(v == 'pass' for _, v, _ in neu)} von {len(rs)}")
+        for r, v, punkte in neu:
+            je_fall[r["test_id"]][name] = v
+            offen = [f"{p['id']} ({p['beleg'][:90]})" for p in punkte if not p["erfuellt"]]
+            if v != "pass" or v != r["verdict"]:
+                print(f"  {r['test_id']}: {r['verdict']} → {v}  {'; '.join(offen)}")
+    if len(berichte) > 1:
+        alle = [f for f, u in je_fall.items() if len(u) == len(berichte)]
+        print(f"\nVon {len(alle)} Fällen bestehen alle Modelle {sum(set(je_fall[f].values()) == {'pass'} for f in alle)}, "
+              f"kein Modell {sum('pass' not in je_fall[f].values() for f in alle)}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--judge", action="store_true")
     ap.add_argument("--modell", default=os.environ.get("JUDGE_MODEL", ""))
     ap.add_argument("--durchgaenge", type=int, default=3)
     ap.add_argument("--nur", help="Kommagetrennte IDs oder ID-Anfänge")
+    ap.add_argument("--berichte", nargs="+", type=Path, help="gespeicherte Antworten neu bewerten")
     a = ap.parse_args()
     faelle = TestDataLoader(HIER / "testdata").load_category("deutsch")
     if a.nur:
         faelle = [f for f in faelle if f.id.startswith(tuple(a.nur.split(",")))]
+    if a.berichte:
+        return neu_bewerten(a.berichte, {f.id: f for f in faelle}, _evaluator(a.modell))
     ev = _evaluator(a.modell) if a.judge else None
 
     def eins(tc: TestCase) -> list[str]:
