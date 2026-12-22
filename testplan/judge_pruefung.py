@@ -14,7 +14,7 @@ nach 500 Zeichen abgeschnitten, und ein Urteil ueber einen Auszug waere keines.
     python judge_pruefung.py auswerten reports/judge-pruefung/urteile.jsonl
 
     # 3. Blindprobe fuer einen Menschen (HTML, ohne Judge-Urteile)
-    python judge_pruefung.py blindprobe reports/judge-pruefung/urteile.jsonl --anzahl 50
+    python judge_pruefung.py blindprobe reports/judge-pruefung/urteile.jsonl --anzahl 30
 
 Die Ausgaben gehoeren nach reports/ (nicht im Repo): sie enthalten volle Antworten.
 """
@@ -28,6 +28,7 @@ import html
 import json
 import os
 import random
+import re
 import statistics
 import sys
 import threading
@@ -223,6 +224,14 @@ def auswerten(a: argparse.Namespace) -> int:
 WAHL = ("bestanden", "Kern richtig, Zusätze falsch", "nicht bestanden", "unklar")
 
 
+def lesbar(text: str) -> str:
+    """Antwort fuer Menschen: Fettdruck, Ueberschriften und Striche statt Markdown-Zeichen."""
+    t = html.escape(text)
+    t = re.sub(r"^#{1,6}\s+(.+)$", r"<b>\1</b>", t, flags=re.M)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    return re.sub(r"^(\s*)[-*]\s+", r"\1• ", t, flags=re.M)
+
+
 def blindprobe(a: argparse.Namespace) -> int:
     """Geschichtete Stichprobe als HTML: strittige und schlechte Urteile ueberwiegen.
 
@@ -262,7 +271,7 @@ def blindprobe(a: argparse.Namespace) -> int:
         knoepfe = "".join(f'<label><input type="radio" name="{nr}" value="{w}"> {w}</label>'
                           for w in WAHL)
         karten.append(f'<section><h2>{nr} · {html.escape(g["subcategory"])}</h2><h3>Frage</h3><pre>{html.escape(tc.prompt)}</pre>'
-                      f'{ctx}{ref}<h3>Antwort</h3><pre>{html.escape(g["antwort"])}</pre><div class="w">{knoepfe}'
+                      f'{ctx}{ref}<h3>Antwort</h3><pre>{lesbar(g["antwort"])}</pre><div class="w">{knoepfe}'
                       f'<input type="text" name="{nr}-notiz" placeholder="Notiz (optional)"></div></section>')
     kennung = hashlib.sha256(json.dumps(schluessel, sort_keys=True).encode()).hexdigest()[:8]
     seite = _SEITE.replace("@@KARTEN@@", "".join(karten)).replace("@@N@@", str(len(auswahl))).replace("@@ID@@", kennung)
@@ -328,7 +337,7 @@ def main() -> int:
     w.add_argument("urteile", type=Path)
     p = sub.add_parser("blindprobe")
     p.add_argument("urteile", type=Path)
-    p.add_argument("--anzahl", type=int, default=50)
+    p.add_argument("--anzahl", type=int, default=30)
     p.add_argument("--seed", type=int, default=0)
     m = sub.add_parser("mensch")
     m.add_argument("ergebnis", type=Path)
