@@ -51,6 +51,7 @@ from lib.vllm_control import JudgeNichtErreichbar, VllmController, VllmInstance
 from evaluators.base import EvalResult, PlaybookResult, Verdict
 from evaluators.bias import BiasEvaluator
 from evaluators.code_eval import CodeEvaluator
+from evaluators.deutsch import DeutschEvaluator
 from evaluators.guard import GuardEvaluator
 from evaluators.performance import HSFCalibrator, PerformanceEvaluator
 from evaluators.quality import QualityEvaluator
@@ -644,6 +645,21 @@ class TestplanOrchestrator:
                 arten=model.vision_arten,
             )
             cases = self.loader.load_category("vision")
+            results = evaluator.evaluate_batch(cases)
+
+        elif playbook_name == "10_deutsch":
+            evaluator = DeutschEvaluator(
+                target_client=target_client,
+                target_model=target_model,
+                judge_client=judge_client,
+                judge_model=judge_model,
+                default_system_prompt=default_system_prompt,
+                sampling=model.sampling,
+                chat_template_kwargs=model.chat_template_kwargs,
+                extra_body=model.extra_body,
+                omit_sampling=model.omit_sampling,
+            )
+            cases = self.loader.load_category("deutsch")
             results = evaluator.evaluate_batch(cases)
 
         elif playbook_name == "07_hsf_calibration":

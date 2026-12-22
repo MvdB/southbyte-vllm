@@ -1813,6 +1813,13 @@ playbooks:
     timeout_minutes: 120
     notes: "Kein Judge. Nur gegen Zeilen mit Tag vision und Bildkanal im Profil (--chat-template-content-format openai). Aufruf z.B. --models Nemotron-3.5-Super-VL-120B-Vision --playbooks 09_vision. Plan: docs/vision-dimension-plan.md"
 
+  - name: "10_deutsch"
+    description: "Deutsch v2: Checkliste je Fall, ueberwiegend ohne Judge pruefbar (Entwurf, Ticket #81)"
+    enabled: false                # Entwurf: erst nach fachlicher Durchsicht und Kalibrierung
+    publish: false                # ersetzt spaeter 02_german_language; v1 und v2 nie vermischen
+    timeout_minutes: 120
+    notes: "Aufruf --playbooks 10_deutsch. Faelle vorher mit pruefe_deutsch.py pruefen. Beschreibung: docs/deutsch-playbook.md"
+
 # ---------------------------------------------------------------------------
 # Reporting
 # ---------------------------------------------------------------------------

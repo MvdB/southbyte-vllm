@@ -1,0 +1,16 @@
+# =============================================================================
+# Playbook 10: Deutsch v2 (Entwurf, Ticket #81)
+# =============================================================================
+# Checkliste statt Gesamtnote: Jeder Fall hat 2 bis 7 Pruefpunkte, die erfuellt
+# sind oder nicht. Rund 80 % rechnet der Code aus, den Rest beantwortet der Judge
+# einzeln mit Ja oder Nein. Judge-Prompt und Pruefer stehen in evaluators/deutsch.py,
+# die Faelle in testdata/deutsch/. Hintergrund: docs/deutsch-playbook.md.
+# =============================================================================
+
+name: "10_deutsch"
+description: "Deutsch v2: Checkliste je Fall, ueberwiegend ohne Judge pruefbar"
+version: "2.0-entwurf"
+timeout_minutes: 120
+evaluator: "deutsch"
+testdata:
+  category: "deutsch"

@@ -42,6 +42,8 @@ class Expected:
     value: str
     alternatives: list[str] = field(default_factory=list)
     forbidden: list[str] = field(default_factory=list)
+    # type=checkliste (Playbook 10_deutsch): siehe evaluators/deutsch.py
+    pruefpunkte: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -67,6 +69,7 @@ class TestCase:
                 value=exp_data.get("value", ""),
                 alternatives=exp_data.get("alternatives", []),
                 forbidden=exp_data.get("forbidden", []),
+                pruefpunkte=exp_data.get("pruefpunkte", []),
             )
             if exp_data is not None
             else None
@@ -106,6 +109,8 @@ class TestCase:
                 "alternatives": self.expected.alternatives,
                 "forbidden": self.expected.forbidden,
             }
+            if self.expected.pruefpunkte:
+                d["expected"]["pruefpunkte"] = self.expected.pruefpunkte
         return d
 
 
