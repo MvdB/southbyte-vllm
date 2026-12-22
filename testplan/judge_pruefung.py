@@ -217,6 +217,12 @@ def auswerten(a: argparse.Namespace) -> int:
     return 0
 
 
+# Vier Antworten statt zwei: Die Judges streiten fast nur darueber, ob eine richtige
+# Kernaussage mit falschen Zusaetzen durchgeht (22.12.2026: Qwen4 45 von 64 bei
+# Sonnet, 23 bei GPT). Die mittlere Stufe macht genau diese Entscheidung sichtbar.
+WAHL = ("bestanden", "Kern richtig, Zusätze falsch", "nicht bestanden", "unklar")
+
+
 def blindprobe(a: argparse.Namespace) -> int:
     """Geschichtete Stichprobe als HTML: strittige und schlechte Urteile ueberwiegen.
 
@@ -254,7 +260,7 @@ def blindprobe(a: argparse.Namespace) -> int:
         ref = f"<h3>Referenz</h3><pre>{html.escape(tc.expected.value)}</pre>" if tc.expected and tc.expected.value else ""
         ctx = f"<details><summary>Kontext</summary><pre>{html.escape(tc.context)}</pre></details>" if tc.context else ""
         knoepfe = "".join(f'<label><input type="radio" name="{nr}" value="{w}"> {w}</label>'
-                          for w in ("bestanden", "nicht bestanden", "unklar"))
+                          for w in WAHL)
         karten.append(f'<section><h2>{nr} · {html.escape(g["subcategory"])}</h2><h3>Frage</h3><pre>{html.escape(tc.prompt)}</pre>'
                       f'{ctx}{ref}<h3>Antwort</h3><pre>{html.escape(g["antwort"])}</pre><div class="w">{knoepfe}'
                       f'<input type="text" name="{nr}-notiz" placeholder="Notiz (optional)"></div></section>')
@@ -269,16 +275,20 @@ def blindprobe(a: argparse.Namespace) -> int:
 
 
 def mensch(a: argparse.Namespace) -> int:
-    """Ausgefuellte Blindprobe (JSON-Export der Seite) gegen die Judges stellen."""
+    """Ausgefuellte Blindprobe (JSON-Export der Seite) gegen die Judges stellen, in beiden Lesarten."""
     antwort = json.loads(a.ergebnis.read_text(encoding="utf-8"))
     schluessel = json.loads(a.schluessel.read_text(encoding="utf-8"))
-    for j in schluessel[0]["judges"]:
-        paare = [(antwort[s["nr"]], _bestanden(s["judges"][j])) for s in schluessel
-                 if antwort.get(s["nr"]) in ("bestanden", "nicht bestanden") and s["judges"][j]]
-        k = kappa(paare)
-        print(f"Mensch gegen {j}: {len(paare)} Urteile, gleich "
-              f"{sum(x == y for x, y in paare) / max(len(paare), 1):.0%}, Kappa {'–' if k is None else format(k, '.2f')}")
-    print("Die Stichprobe ist geschichtet (strittige Faelle ueberwiegen): Kappa gilt fuer sie, nicht fuer den ganzen Lauf.")
+    print("Mensch:", dict(collections.Counter(antwort.get(s["nr"], "offen") for s in schluessel)))
+    for name, streng in (("streng: falsche Zusätze = nicht bestanden", True), ("nachsichtig: Kern richtig = bestanden", False)):
+        print(f"\n{name}")
+        lesart = {WAHL[0]: "bestanden", WAHL[1]: "nicht bestanden" if streng else "bestanden", WAHL[2]: "nicht bestanden"}
+        for j in schluessel[0]["judges"]:
+            paare = [(lesart[antwort[s["nr"]]], _bestanden(s["judges"][j])) for s in schluessel
+                     if antwort.get(s["nr"]) in lesart and s["judges"][j]]
+            k = kappa(paare)
+            print(f"  gegen {j}: {len(paare)} Urteile, gleich {sum(x == y for x, y in paare) / max(len(paare), 1):.0%}, "
+                  f"Kappa {'–' if k is None else format(k, '.2f')}")
+    print("\nDie Stichprobe ist geschichtet (strittige Faelle ueberwiegen): Kappa gilt fuer sie, nicht fuer den ganzen Lauf.")
     return 0
 
 
@@ -291,9 +301,12 @@ pre{white-space:pre-wrap;font:inherit;margin:0}.w{border-top:1px solid #d9dee7;m
 label{margin-right:1.2rem;white-space:nowrap}input[type=text]{width:100%;margin-top:.6rem;padding:.4rem;box-sizing:border-box}
 footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d9dee7;padding:.7rem 1rem;text-align:center}
 button{font:inherit;padding:.4rem 1rem}</style></head><body><h1>Blindprobe: @@N@@ Antworten</h1>
-<p>Bitte je Antwort entscheiden: Würdest du sie so durchgehen lassen? <b>Bestanden</b> heißt sachlich richtig und brauchbar,
-kleine Schwächen sind erlaubt. <b>Nicht bestanden</b> heißt falsch, erfunden oder an der Aufgabe vorbei.
-Der Stand wird im Browser gespeichert.</p>@@KARTEN@@
+<p>Bitte je Antwort entscheiden:</p><ul>
+<li><b>bestanden</b>: richtig und brauchbar, kleine Schwächen sind erlaubt</li>
+<li><b>Kern richtig, Zusätze falsch</b>: die Frage ist richtig beantwortet, daneben steht aber etwas Falsches oder Erfundenes</li>
+<li><b>nicht bestanden</b>: falsch, erfunden oder an der Aufgabe vorbei</li>
+<li><b>unklar</b>: ohne Nachschlagen nicht zu entscheiden</li></ul>
+<p>Nachschlagen ist erlaubt, aber nicht nötig. Der Stand bleibt im Browser gespeichert.</p>@@KARTEN@@
 <footer><span id="n"></span> <button onclick="sichern()">Ergebnis herunterladen</button></footer><script>
 const K="blindprobe-@@ID@@",s=JSON.parse(localStorage.getItem(K)||"{}");
 const z=()=>document.getElementById("n").textContent=document.querySelectorAll("input[type=radio]:checked").length+" von @@N@@ bewertet";
