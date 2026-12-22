@@ -93,6 +93,12 @@ def p_max_satzlaenge(a: str, p: dict) -> tuple[bool, str]:
     return len(woerter(laengster)) <= p["max"], f"längster Satz {len(woerter(laengster))} Wörter: {laengster[:90]}"
 
 
+def p_satzlaengen(a: str, p: dict) -> tuple[bool, str]:
+    """Wortzahl je Satz in genau dieser Folge."""
+    ist = [len(woerter(s)) for s in saetze(a)]
+    return ist == p["folge"], f"Wortzahlen {ist}"
+
+
 def p_absaetze(a: str, p: dict) -> tuple[bool, str]:
     return _spanne(len([x for x in re.split(r"\n\s*\n", a.strip()) if x.strip()]), p, "Absätze")
 

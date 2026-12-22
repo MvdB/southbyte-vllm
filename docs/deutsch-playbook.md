@@ -10,7 +10,7 @@ ausdrücklichen Wunsch und wird nicht veröffentlicht. Werte aus v1 und v2 nie v
 
 | | v1 (`02_german_language`) | v2 (`10_deutsch`) |
 |---|---|---|
-| Fälle | 4 | 74 |
+| Fälle | 4 | 88 |
 | Urteil | Judge vergibt eine Gesamtnote von 1 bis 5 | 2 bis 6 Prüfpunkte je Fall, erfüllt oder nicht |
 | Ohne Judge prüfbar | 0 % | rund 80 % der Prüfpunkte |
 | Bei „nicht bestanden“ | Begründung in Prosa | benannter Punkt mit Zitat oder Messwert |
@@ -19,13 +19,13 @@ ausdrücklichen Wunsch und wird nicht veröffentlicht. Werte aus v1 und v2 nie v
 
 | Gruppe | Fälle | Prüft |
 |---|---|---|
-| `grammatik` | 12 | Fehler finden, Kommas, Konjunktiv, Deklination; zwei fehlerfreie Sätze als Falle |
-| `register` | 10 | Textsorte, Siezen und Duzen, Leichte Sprache, bürgernah, geschlechtsneutral |
+| `grammatik` | 16 | Fehler finden, Kommas, Konjunktiv, Deklination; zwei fehlerfreie Sätze als Falle |
+| `register` | 11 | Textsorte, Siezen und Duzen, Leichte Sprache, bürgernah, geschlechtsneutral |
 | `fachsprache` | 10 | Recht, Datenschutz, Rechnungswesen, Befund; ein erfundener Paragraf als Falle |
-| `lesen` | 10 | Bescheid, Mietvertrag mit Nachtrag und Protokoll auswerten |
-| `vorgaben` | 12 | Länge, Format, Sortierung, verbotene Wörter, mehrere Vorgaben zugleich |
-| `sprachtreue` | 10 | fremdsprachige Quelle, deutsche Antwort; Redewendungen, Einheiten, Lehnübersetzungen |
-| `umgangssprache` | 10 | bairische, österreichische und saloppe Eingaben richtig deuten |
+| `lesen` | 12 | Bescheid, Mietvertrag mit Nachtrag, Protokoll und Gebührensatzung auswerten |
+| `vorgaben` | 15 | Länge, Format, Sortierung, verbotene Wörter, mehrere Vorgaben zugleich |
+| `sprachtreue` | 12 | fremdsprachige Quelle, deutsche Antwort; Redewendungen, Einheiten, Lehnübersetzungen |
+| `umgangssprache` | 12 | bairische, österreichische, schweizerische und saloppe Eingaben richtig deuten |
 
 Die im Ticket vorgesehene Gruppe „DE/EN-Konsistenz“ fehlt noch: Sie braucht zwei Antworten je
 Fall und damit einen eigenen Ablauf.
