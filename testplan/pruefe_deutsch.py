@@ -80,9 +80,11 @@ def neu_bewerten(berichte: list[Path], faelle: dict[str, TestCase], ev: DeutschE
     je_fall: dict[str, dict[str, str]] = collections.defaultdict(dict)
     for datei in berichte:
         rs = json.loads(datei.read_text(encoding="utf-8")).get("playbooks", {}).get("10_deutsch", {}).get("results", [])
-        rs = [r for r in rs if r["test_id"] in faelle and r["verdict"] != "error" and r["response"]]
+        rs = [r for r in rs if r["test_id"] in faelle and r["verdict"] != "error"]
 
         def eins(r: dict) -> tuple[dict, str, list[dict]]:
+            if not r["response"]:  # Denkbudget ohne Antwort verbraucht
+                return r, "fail", [{"id": "antwort", "beleg": "keine Antwort", "erfuellt": False}]
             v, _, punkte = ev.bewerte(faelle[r["test_id"]], (r.get("metadata") or {}).get("response_full") or r["response"])
             return r, v.value, punkte
 

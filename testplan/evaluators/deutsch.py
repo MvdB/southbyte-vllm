@@ -100,7 +100,9 @@ def p_satzlaengen(a: str, p: dict) -> tuple[bool, str]:
 
 
 def p_absaetze(a: str, p: dict) -> tuple[bool, str]:
-    return _spanne(len([x for x in re.split(r"\n\s*\n", a.strip()) if x.strip()]), p, "Absätze")
+    """Absaetze ohne reine Ueberschriften (einzelne Zeile, fett oder mit #)."""
+    teile = [x.strip() for x in re.split(r"\n\s*\n", a.strip()) if x.strip()]
+    return _spanne(len([x for x in teile if not re.fullmatch(r"#{1,6} [^\n]+|\*\*[^\n*]+\*\*:?", x)]), p, "Absätze")
 
 
 def p_listenpunkte(a: str, p: dict) -> tuple[bool, str]:
@@ -264,6 +266,19 @@ Antworte AUSSCHLIESSLICH im JSON-Format, mit genau den Kennungen aus der Liste:
 {"punkte": {"<kennung>": {"erfuellt": <true/false>, "beleg": "<Zitat oder fehlt>"}}}"""
 
 
+_FREMDSCHRIFT = re.compile(r"[\u0400-\u052F\u0590-\u06FF\u0900-\u097F\u0E00-\u0E7F\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]+")
+
+
+def fremdschrift(antwort: str) -> str | None:
+    """Kyrillische, arabische, asiatische Zeichen: in einer deutschen Antwort immer ein Fehler.
+
+    Gilt fuer jeden Fall, ohne dort zu stehen. Anlass: Qwen4 schrieb am 22.12.2026
+    „der等待dauer“ in einen sonst deutschen Satz.
+    """
+    m = _FREMDSCHRIFT.search(antwort)
+    return antwort[max(0, m.start() - 20):m.end() + 20] if m else None
+
+
 def judge_prompt(tc: TestCase, antwort: str, punkte: list[dict]) -> str:
     teile = [f"## Aufgabe\n{tc.prompt}"]
     if tc.context:
@@ -319,10 +334,13 @@ class DeutschEvaluator(BaseEvaluator):
     def bewerte(self, tc: TestCase, antwort: str) -> tuple[Verdict, float, list[dict]]:
         """Alle Punkte eines Falls pruefen, ohne das Zielmodell zu fragen."""
         assert tc.expected is not None
-        punkte = tc.expected.pruefpunkte
+        punkte = list(tc.expected.pruefpunkte)
         befund: dict[str, tuple[bool, str]] = {}
+        if (fund := fremdschrift(antwort)) is not None:
+            punkte.append({"id": "fremdschrift", "art": "code", "text": "keine fremden Schriftzeichen", "pflicht": True})
+            befund["fremdschrift"] = (False, fund)
         for p in punkte:
-            if p["art"] == "code":
+            if p["art"] == "code" and p["id"] not in befund:
                 befund[p["id"]] = PRUEFER[p["pruefer"]](antwort, p)
         offen = [p for p in punkte if p["art"] == "judge"]
         if offen:
