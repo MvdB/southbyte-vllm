@@ -538,6 +538,15 @@ image:
     hf_repo: HiDream-ai/HiDream-O1-Image-Dev-2604
     release_date: 2026-05
     license: mit
+  - name: Ideogram-4.6-dev-nf4
+    hf_repo: ideogram-ai/Ideogram-4.6-dev-nf4
+    release_date: 2026-12
+    # Ideogram Non-Commercial Model Agreement, Stand 09.12.2026 (wie Ideogram-4.6-dev).
+    license: ideogram-4-6-non-commercial
+  - name: Ming-Image-0.2-Design
+    hf_repo: inclusionAI/Ming-Image-0.2-Design
+    release_date: 2026-11
+    license: mit
   - name: Ming-Image-0.1-Design
     hf_repo: inclusionAI/Ming-Image-0.1-Design
     release_date: 2026-09
