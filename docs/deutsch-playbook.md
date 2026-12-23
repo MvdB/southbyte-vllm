@@ -58,22 +58,25 @@ python orchestrator.py --models <Name> --playbooks 10_deutsch
 
 ## Erste Kalibrierung (23.12.2026)
 
-Vier Modelle, je ein Lauf ohne `--seed`, bewertet mit dem Fallstand vom 23.12. Fälle, die zu
+Vier Modelle, zwei Durchgänge (ohne `--seed` und mit `--seed 1`), bewertet mit dem Fallstand vom 23.12. Fälle, die zu
 Unrecht scheiterten, wurden korrigiert und die gespeicherten Antworten neu bewertet.
 
-| Modell | v1 (4 Fälle) | v2 (88 Fälle) |
-|---|---|---|
-| Muse-Glimmer-1.5-30B-NVFP4 | 4 | 82 (93 %) |
-| Nemotron-3.5-Super-VL-120B | 4 | 81 (92 %) |
-| Qwen4-35B-A3B-NVFP4 | 2 | 74 (84 %) |
-| Bienenelfe-Mini | 0 | 59 (67 %) |
+| Modell | v1 (4 Fälle) | v2, Durchgang 1 | v2, Durchgang 2 |
+|---|---|---|---|
+| Muse-Glimmer-1.5-30B-NVFP4 | 4 | 82 (93 %) | 79 (90 %) |
+| Nemotron-3.5-Super-VL-120B | 4 | 81 (92 %) | 80 (91 %) |
+| Qwen4-35B-A3B-NVFP4 | 2 | 74 (84 %) | 71 (81 %) |
+| Bienenelfe-Mini | 0 | 59 (67 %) | 51 (58 %) |
 
-- **Noch zu leicht:** 49 der 88 Fälle bestehen alle vier Modelle. Ziel sind 50 bis 85 % für die
-  Spitzengruppe, sie liegt bei 93 %.
-- **Kein Modell besteht** `grammatik-016` („jeder Einzelne“) und `umgangssprache-003`
-  („viertel neune“). Beide Referenzen sind eindeutig, die Fälle bleiben.
-- **Vor dem Streichen** leichter Fälle braucht es mehrere Seeds: Nach einem einzigen Lauf
-  auszusortieren würde den Zufall dieses Laufs festschreiben.
+- **Stabil:** Die Spannweite liegt bei 1 bis 9 Punkten, die Rangfolge der drei Gruppen bleibt gleich.
+  Zwischen Glimmer und Super-VL ist kein Unterschied belegt.
+
+- **Noch zu leicht:** 49 der 88 Fälle bestehen im ersten Durchgang alle vier Modelle. Ziel sind 50 bis 85 % für die
+  Spitzengruppe, sie liegt bei 90 bis 93 %.
+- **Kein Modell besteht** im ersten Durchgang `grammatik-016` („jeder Einzelne“) und
+  `umgangssprache-003` („viertel neune“). Beide Referenzen sind eindeutig, die Fälle bleiben.
+- **Vor dem Streichen** leichter Fälle fehlt noch ein dritter Seed. Nach wenigen Läufen
+  auszusortieren würde deren Zufall festschreiben.
 
 ## Judge-Prüfung (23.12.2026)
 
@@ -90,5 +93,5 @@ Unrecht scheiterten, wurden korrigiert und die gespeicherten Antworten neu bewer
 ## Offen
 
 - Fachliche Durchsicht aller Fälle durch einen Menschen
-- Kalibrierung über drei Seeds, danach leichte Fälle durch schwerere ersetzen
+- Dritter Seed, danach leichte Fälle durch schwerere ersetzen
 - Blindprobe durch einen Menschen und daraus die Regel für falsche Zusätze
