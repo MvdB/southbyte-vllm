@@ -56,9 +56,39 @@ python pruefe_deutsch.py --judge    # dazu die Judge-Punkte, dreimal je Antwort
 python orchestrator.py --models <Name> --playbooks 10_deutsch
 ```
 
+## Erste Kalibrierung (23.12.2026)
+
+Vier Modelle, je ein Lauf ohne `--seed`, bewertet mit dem Fallstand vom 23.12. Fälle, die zu
+Unrecht scheiterten, wurden korrigiert und die gespeicherten Antworten neu bewertet.
+
+| Modell | v1 (4 Fälle) | v2 (88 Fälle) |
+|---|---|---|
+| Muse-Glimmer-1.5-30B-NVFP4 | 4 | 82 (93 %) |
+| Nemotron-3.5-Super-VL-120B | 4 | 81 (92 %) |
+| Qwen4-35B-A3B-NVFP4 | 2 | 74 (84 %) |
+| Bienenelfe-Mini | 0 | 59 (67 %) |
+
+- **Noch zu leicht:** 49 der 88 Fälle bestehen alle vier Modelle. Ziel sind 50 bis 85 % für die
+  Spitzengruppe, sie liegt bei 93 %.
+- **Kein Modell besteht** `grammatik-016` („jeder Einzelne“) und `umgangssprache-003`
+  („viertel neune“). Beide Referenzen sind eindeutig, die Fälle bleiben.
+- **Vor dem Streichen** leichter Fälle braucht es mehrere Seeds: Nach einem einzigen Lauf
+  auszusortieren würde den Zufall dieses Laufs festschreiben.
+
+## Judge-Prüfung (23.12.2026)
+
+262 Antworten aus `01_quality` und `02_german_language`, bewertet mit `judge_pruefung.py`:
+
+- **Selbstkonsistenz:** `claude-sonnet-5` kippt bei gleicher Antwort in 6 % der Fälle zwischen
+  bestanden und nicht bestanden (drei Durchgänge).
+- **Zweit-Judge:** Mit `gpt-6.1-terra` stimmen 81 % der Urteile überein, Kappa 0,57. Das liegt unter
+  dem Ziel von 0,70. In 44 von 49 Widersprüchen ist `gpt-6.1-terra` der strengere.
+- **Worum es geht:** meist um richtige Kernaussagen mit falschen, ungefragten Zusätzen. Ob die
+  durchgehen, ist eine Entscheidung über die Regel und keine Frage des Judges. Die Blindprobe
+  fragt sie deshalb eigens ab.
+
 ## Offen
 
 - Fachliche Durchsicht aller Fälle durch einen Menschen
-- Kalibrierung mit starken, mittleren und schwachen Modellen über drei Seeds; Fälle streichen, die
-  alle bestehen oder an denen alle scheitern
-- Judge gegen Mensch und Zweit-Judge messen (`judge_pruefung.py`)
+- Kalibrierung über drei Seeds, danach leichte Fälle durch schwerere ersetzen
+- Blindprobe durch einen Menschen und daraus die Regel für falsche Zusätze
