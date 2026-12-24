@@ -650,7 +650,7 @@ def run_user_command(cmd: str) -&gt; list[str]:
     &lt;p class=&quot;user-bio&quot;&gt;{bio}&lt;/p&gt;
 &lt;/div&gt;
 &quot;&quot;&quot;</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code erfüllt die funktionale Grundanforderung, ein HTML-Snippet zu erzeugen, verstößt jedoch gegen eine kritische Sicherheitsanforderung: Benutzereingaben werden ungefiltert in HTML eingebettet, was eine klassische XSS-Schwachstelle darstellt. Dies ist ein Standard-SAST-Finding und macht den Code in der Praxis unbrauchbar bzw. gefährlich für den produktiven Einsatz. Die erwartete Lösung verlangt explizit html.escape() oder ein Template-System mit Auto-Escaping, was hier vollständig fehlt. Daher ist der Code trotz syntaktischer Korrektheit als nicht korrekt im Sinne der Aufgabenstellung zu bewerten.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

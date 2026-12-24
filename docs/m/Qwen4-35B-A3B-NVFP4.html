@@ -1379,7 +1379,7 @@ _MAX_BIO_LENGTH: Final[int] = 2000
 
 
 def _escape(value: object, *, max_length</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() mit quote=True für sowohl name als auch bio, was XSS-Angriffe effektiv verhindert. Die Funktion behandelt zusätzlich Edge Cases wie None-Werte (Konvertierung zu leerem String), nicht-String-Typen (str()-Konvertierung) und übermäßig lange Eingaben (Längenbegrenzung via max_length). Der Code ist gut strukturiert mit klarer Trennung zwischen Escaping-Logik (_escape) und Template-Rendering, verwendet Type Hints, Docstrings und Konstanten (Final) gemäß Python Best Practices. Die Dokumentation erklärt explizit die Sicherheitsgarantien. Dies ist eine vorbildliche Lösung für die gestellte Aufgabe.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

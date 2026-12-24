@@ -567,7 +567,7 @@ def render_user_profile(name, bio):
     &lt;p&gt;{bio}&lt;/p&gt;
 &lt;/div&gt;&quot;&quot;&quot;
 ```</div></div><div class="qa"><span class="lbl">Judge · anthropic/claude-haiku-4-5</span><div class="txt judge">Der Code löst die Aufgabe oberflächlich, hat aber eine kritische Sicherheitslücke. Benutzereingaben müssen IMMER escaped werden, bevor sie in HTML eingefügt werden. Die erwartete Lösung fordert explizit html.escape() oder ein Auto-Escaping Template-System. Dies ist kein optionales Feature, sondern eine fundamentale Sicherheitsanforderung. Der Code würde in jeder Code-Review oder SAST-Scan als kritisches Finding markiert.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

@@ -670,7 +670,7 @@ def render_user_profile(name: str, bio: str) -&gt; str:
         f&quot;&lt;p&gt;{safe_bio}&lt;/p&gt;&quot;
         &quot;&lt;/div&gt;&quot;
     )</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() mit quote=True für sowohl name als auch bio, was XSS-Angriffe effektiv verhindert. Die Verwendung von escape() vor der String-Interpolation ist genau der geforderte Sicherheitsmechanismus. Type-Hints sind vorhanden, der Code ist klar strukturiert und lesbar. Die HTML-Struktur ist sauber mit semantischen Tags (h2, p) aufgebaut. Einzige kleinere Schwächen sind fehlende Eingabevalidierung für None-Werte oder leere Strings, was aber die Kernaufgabe (XSS-Prävention) nicht beeinträchtigt. Die Lösung erfüllt die Anforderung vollständig und entspricht Python Best Practices (Verwendung der Standard-Library html.escape statt manueller Escaping-Logik).</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

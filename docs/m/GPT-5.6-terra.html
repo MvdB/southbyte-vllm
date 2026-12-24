@@ -745,7 +745,7 @@ def render_user_profile(name, bio):
         f&#x27;  &lt;p&gt;{escaped_bio}&lt;/p&gt;\n&#x27;
         &#x27;&lt;/section&gt;&#x27;
     )</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() für sowohl name als auch bio mit quote=True, was XSS-Angriffe verhindert. Die zusätzliche Behandlung von Zeilenumbrüchen in der Bio ist ein sinnvolles Feature. Die Konvertierung zu str() behandelt auch Edge Cases wie None oder nicht-String-Eingaben. Der Code ist sauber strukturiert, gut lesbar und folgt Python-Konventionen (PEP8, sinnvolle Variablennamen). Die Verwendung von f-Strings nach dem Escaping ist sicher, da die gefährlichen Zeichen bereits neutralisiert wurden.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

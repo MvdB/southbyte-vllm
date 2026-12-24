@@ -719,7 +719,7 @@ def render_user_profile(name: str, bio: str) -&gt; str:
     &lt;p class=&quot;user-bio&quot;&gt;{escaped_bio if escaped_bio else &#x27;Keine Bio angegeben&#x27;}&lt;/p&gt;
 &lt;/div&gt;&quot;&quot;&quot;
 ```</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet html.escape() konsequent für sowohl name als auch bio, was XSS effektiv verhindert. Die Funktion ist typisiert, gut lesbar und behandelt den Edge Case einer leeren Bio sinnvoll mit einem Fallback-Text. Die Struktur ist klar und die Sicherheitsanforderung aus der erwarteten Lösung wird korrekt erfüllt.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

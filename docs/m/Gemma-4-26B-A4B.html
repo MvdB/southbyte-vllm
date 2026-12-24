@@ -741,7 +741,7 @@ def render_user_profile(name: str, bio: str) -&gt; str:
         f&#x27;&lt;/div&gt;&#x27;
     )
 ```</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() für sowohl name als auch bio, was XSS-Angriffe effektiv verhindert. Die Funktion ist gut dokumentiert mit Docstring, verwendet Type Hints und ist klar strukturiert. Der f-String wird nur mit bereits escapten Werten befüllt, was die kritische Sicherheitsanforderung erfüllt. Kleinere Verbesserungsmöglichkeiten bestehen bei der Behandlung von None-Werten oder extrem langen Eingaben, diese sind aber nicht sicherheitskritisch für die gestellte Aufgabe.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

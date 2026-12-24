@@ -827,7 +827,7 @@ def render_user_profile(name, bio):
     safe_bio = html.escape(bio_text, quote=True)
 
     return f&#x27;&lt;div class=&quot;user-profile&quot;&gt;&lt;h2&gt;{safe_name}&lt;/h2&gt;&lt;p&gt;{safe_bio}&lt;/p&gt;&lt;/div&gt;&#x27;</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verhindert XSS korrekt durch Verwendung von html.escape() mit quote=True für sowohl name als auch bio, bevor sie in den f-String eingebettet werden. Dies entspricht genau der erwarteten Lösung. Null-Werte werden sauber behandelt (None -&gt; leerer String), und die Konvertierung mit str() stellt sicher, dass auch nicht-String-Typen (z.B. Zahlen) korrekt verarbeitet werden. Der Code ist gut lesbar, klar strukturiert und folgt Python-Konventionen (Type-Konvertierung, sprechende Variablennamen). Kleinere Verbesserungsmöglichkeiten wären eine Längenbegrenzung der Eingaben oder Trimming von Whitespace, dies sind aber keine Sicherheitslücken, sondern eher Komfort-Features.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

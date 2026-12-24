@@ -816,7 +816,7 @@ def render_user_profile(name, bio):
         &#x27;&lt;/div&gt;&#x27;
     )
 ```</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() mit quote=True für sowohl name als auch bio, was XSS-Angriffe wirksam verhindert. Die Bio wird zusätzlich sinnvoll behandelt, indem Zeilenumbrüche nach dem Escaping in &lt;br&gt; Tags umgewandelt werden (wichtig: Escaping erfolgt VOR der &lt;br&gt;-Einfügung, daher kein XSS-Risiko durch injizierte Tags). Die Funktion ist gut strukturiert, lesbar und nutzt f-Strings sicher in Kombination mit vorherigem Escaping. str() als Wrapper verhindert Fehler bei nicht-String-Eingaben (z.B. None, Zahlen). CSS-Klassen sind sinnvoll benannt (BEM-ähnliche Konvention). Die Lösung entspricht den Sicherheitsanforderungen vollständig und übertrifft die Mindestanforderung durch zusätzliche Bio-Formatierung.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

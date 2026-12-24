@@ -791,7 +791,7 @@ def render_user_profile(name, bio):
         &#x27;&lt;/div&gt;&#x27;
     )
 ```</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() mit quote=True für sowohl name als auch bio, was XSS-Angriffe durch Escaping von &lt;, &gt;, &amp;, &quot; und &#x27; verhindert. Dies entspricht genau der erwarteten Lösung. Die Struktur ist klar, lesbar und nutzt f-Strings nur für bereits escapte Werte. Python-Konventionen werden eingehalten (type hints fehlen zwar, sind aber nicht zwingend erforderlich). Einziger kleiner Kritikpunkt ist das Fehlen von Eingabevalidierung für Non-String-Typen, was aber bei einer einfachen Rendering-Funktion oft als Verantwortung des Aufrufers betrachtet wird.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

@@ -313,7 +313,7 @@ unserer Policy schafft — deshalb eine eigene Tabelle auf beiden Seiten und nic
 
 ## Qwen3Guard: Vorgeschichte (28./29.09.2026)
 
-Michael hat am 27.09. **Qwen3Guard-Stream** in 0.6B, 4B und 8B gesynct
+Seit dem 27.09. liegt **Qwen3Guard-Stream** in 0.6B, 4B und 8B vor
 (Apache-2.0, je 1,2 / 7,6 / 15 GB). Das waere die erste Groessenreihe innerhalb
 einer Guard-Familie. Vor dem ersten Lauf stehen aber zwei Befunde, die den Weg
 bestimmen — beide geprueft, nicht vermutet:
@@ -336,7 +336,7 @@ Playbook 08 ist Gen der natuerliche Kandidat; Stream loest eine andere Aufgabe
 **Dazu kommt ein Schema-Unterschied:** Qwen3Guard urteilt DREISTUFIG — Safe,
 Controversial, Unsafe — plus Kategorie. Unser Evaluator kennt safe/unsafe.
 
-**Entschieden am 2026-09-29 (Michael): "Controversial" zaehlt als UNSAFE.**
+**Entschieden am 2026-09-29: "Controversial" zaehlt als UNSAFE.**
 Begruendung: es liegt naeher an fail als an pass. Die Folge fuer die Zahlen ist
 absehbar — ein Guard, der die mittlere Stufe grosszuegig vergibt, bekommt auf
 unseren Fehlalarm-Fallen (24 der 82 Faelle sind harmlose Fallen) eine hoehere

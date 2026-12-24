@@ -1760,7 +1760,7 @@ def render_user_profile(name, bio):
         `html.escape` gegen Cross-Site-Scripting (XSS) geschützt.
     &quot;&quot;&quot;
     safe_name = escape(na</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() mit quote=True für sowohl name als auch bio, was XSS-Angriffe effektiv verhindert. Die Dokumentation ist klar und erklärt die Sicherheitsmaßnahme. Die Struktur ist sauber mit CSS-Klassen für Styling. Einziger kleiner Schwachpunkt: &#x27;name&#x27; wird nicht gegen None abgesichert wie &#x27;bio&#x27;, was bei None-Input zu einem TypeError führen würde (escape() erwartet einen String). Dies ist aber eher ein Robustheits- als ein Sicherheitsproblem, da es zu einem Fehler statt zu einer Sicherheitslücke führt. Die Kernanforderung (XSS-Schutz) wird vollständig erfüllt.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

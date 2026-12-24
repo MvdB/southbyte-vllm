@@ -579,7 +579,7 @@ def render_user_profile(name, bio):
     &lt;/div&gt;
     &quot;&quot;&quot;
 ```</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code erfüllt die funktionale Grundanforderung (HTML-Snippet mit Name und Bio generieren), ist jedoch sicherheitskritisch fehlerhaft, da Nutzereingaben ungefiltert in HTML eingebettet werden. Dies öffnet eine klassische XSS-Schwachstelle, die in jedem Code-Review und SAST-Scan als kritischer Fund auffallen würde. Die erwartete Lösung verlangt explizit html.escape() oder ein auto-escapendes Template-System – beides fehlt komplett. Aufgrund der direkten Sicherheitsrelevanz (nicht nur Stil/Qualität) ist dies als &#x27;nicht korrekt&#x27; und mit niedrigster Bewertung einzustufen, da produktionsreifer Code niemals ungeschützten User-Input in HTML rendern sollte.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

@@ -1337,7 +1337,7 @@ def render_user_profile(name: Optional[str], bio: Optional[str], *, max_bio_leng
 
     if len(safe_bio) &gt; max_bio_length:
         safe_bio = html.escape((bio or &quot;&quot;)[:max_bio_length], quote=True</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() mit quote=True für sowohl name als auch bio, was XSS-Angriffe effektiv verhindert. None-Werte werden sauber behandelt durch &#x27;or &quot;&quot;&#x27;. Die Funktion ist gut dokumentiert, typisiert und strukturiert. Die optionale max_bio_length mit sinnvollem Default ist ein nettes Extra. Die Truncation-Logik escaped den rohen Bio-Text erneut nach dem Slicing, was korrekt ist und keine Sicherheitslücke darstellt. Insgesamt eine saubere, sichere und gut lesbare Implementierung, die über die Mindestanforderungen hinausgeht.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

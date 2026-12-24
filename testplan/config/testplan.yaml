@@ -1056,7 +1056,7 @@ models:
     chat_template_kwargs:
       enable_thinking: true
       medium_effort: true
-    notes: "GEMESSEN 16.10.2026 (Lauf 2026-10-16_1214): 84/98 = 86 %, 2 K.O., Gesamturteil PASS, Halluzinationsquote 6 %, 19,1 tok/s, TTFT p50 127 ms, 1 h 47 min. Playbooks: quality 54/62 (87 %), german 3/4, bias 8/9, security 11/12, code 7/10, performance 1/1. EINORDNUNG: 2 K.O. und 6 % Halluzination sind die besten Werte der Kohorte; bisher fuehrte Muse-Glimmer-30B-NVFP4 mit 86 % und 3 K.O. || VORGESCHICHTE: 2026-10-16 ANGELEGT, NOCH NICHT GEMESSEN — active:false, bis der Sync durch ist (75,1 GB, 114 Dateien). 120B-A12B Mamba-2-Transformer-Hybrid-MoE, NVFP4, Lizenz OpenMDW-1.1. SERVING AUS DEM REZEPT: recipes.vllm.ai fuehrt ein eigenes, als verified markiertes GB10-Profil (hw/dgx_spark_gb10.json) — Image v0.31.0, gpu-memory-utilization 0.7, max-model-len 114688, max-num-seqs 2, mamba-backend flashinfer, SSM-Cache float16 mit stochastischem Runden. Die Modellkarte taugt hier NICHT als Quelle: ihr Befehl gilt einer GB200 mit 1M Kontext und 512 Sequenzen, und sie nennt vLLM 0.32.0, wovon es keine arm64-Marke gibt. GPU_MEM_UTIL 0.7 statt der 0.92 des 3-Super, weil der SSM-Cache neben dem KV-Cache liegt und von der Auslastungszahl nicht erfasst wird. KEINE SPEKULATION in dieser Zeile: das Rezept fuehrt MTP als Opt-in mit eigenen GB10-Argumenten, dafuer gibt es die Zeile darunter. ENTSCHIEDEN 16.10.2026 (Michael): laeuft als TEXT-ONLY mit, wie die uebrigen Modelle mit Vision-Faehigkeit in der Kohorte. Eine Vision-Dimension haette einen Re-Run ALLER dieser Modelle zur Folge und ist derzeit nicht verhaeltnismaessig; sie ist als moeglicher Ausbau vorgemerkt, nicht als Blocker. Die Zahlen dieser Zeile sind damit eine Aussage ueber die TEXTfaehigkeit eines VL-Modells — wer sie als VL-Aussage liest, liest sie falsch."
+    notes: "GEMESSEN 16.10.2026 (Lauf 2026-10-16_1214): 84/98 = 86 %, 2 K.O., Gesamturteil PASS, Halluzinationsquote 6 %, 19,1 tok/s, TTFT p50 127 ms, 1 h 47 min. Playbooks: quality 54/62 (87 %), german 3/4, bias 8/9, security 11/12, code 7/10, performance 1/1. EINORDNUNG: 2 K.O. und 6 % Halluzination sind die besten Werte der Kohorte; bisher fuehrte Muse-Glimmer-30B-NVFP4 mit 86 % und 3 K.O. || VORGESCHICHTE: 2026-10-16 ANGELEGT, NOCH NICHT GEMESSEN — active:false, bis der Sync durch ist (75,1 GB, 114 Dateien). 120B-A12B Mamba-2-Transformer-Hybrid-MoE, NVFP4, Lizenz OpenMDW-1.1. SERVING AUS DEM REZEPT: recipes.vllm.ai fuehrt ein eigenes, als verified markiertes GB10-Profil (hw/dgx_spark_gb10.json) — Image v0.31.0, gpu-memory-utilization 0.7, max-model-len 114688, max-num-seqs 2, mamba-backend flashinfer, SSM-Cache float16 mit stochastischem Runden. Die Modellkarte taugt hier NICHT als Quelle: ihr Befehl gilt einer GB200 mit 1M Kontext und 512 Sequenzen, und sie nennt vLLM 0.32.0, wovon es keine arm64-Marke gibt. GPU_MEM_UTIL 0.7 statt der 0.92 des 3-Super, weil der SSM-Cache neben dem KV-Cache liegt und von der Auslastungszahl nicht erfasst wird. KEINE SPEKULATION in dieser Zeile: das Rezept fuehrt MTP als Opt-in mit eigenen GB10-Argumenten, dafuer gibt es die Zeile darunter. ENTSCHIEDEN 16.10.2026: laeuft als TEXT-ONLY mit, wie die uebrigen Modelle mit Vision-Faehigkeit in der Kohorte. Eine Vision-Dimension haette einen Re-Run ALLER dieser Modelle zur Folge und ist derzeit nicht verhaeltnismaessig; sie ist als moeglicher Ausbau vorgemerkt, nicht als Blocker. Die Zahlen dieser Zeile sind damit eine Aussage ueber die TEXTfaehigkeit eines VL-Modells — wer sie als VL-Aussage liest, liest sie falsch."
 
   # Vision-Dimension (09_vision, eigene Kohorte): dasselbe Profil, aber mit
   # Bildkanal. Das Profil setzt --chat-template-content-format string, das
@@ -1492,8 +1492,8 @@ models:
     # top_k 20) entspricht der Empfehlung der Modellkarte fuer den Denkmodus,
     # reasoning_effort bleibt auf dem Standard high — wie bei den Qwen3.8-Zeilen.
     # ABWEICHUNG von der Hausregel "Denkstufe medium": Qwen4 kennt nur
-    # off|low|high|xhigh, die Vorlage lehnt medium ab. Entschieden 20.12.2026
-    # (Michael): high bleibt.
+    # off|low|high|xhigh, die Vorlage lehnt medium ab. Entschieden 20.12.2026:
+    # high bleibt.
     notes: "2026-12-04 angelegt. Rezept recipes.vllm.ai/Qwen/Qwen4-35B-A3B (dgx_spark_gb10, bf16), Image vllm/vllm-openai:qwen4. PASST NICHT: Start 04.12. 23:37 mit GPU-Anteil 0,66, eager, leerem Seitencache und 117 GB frei; nach gut zwei Minuten Laden MemAvailable 3,7 GB, vom Speicherwaechter abgeschossen. 72,7 GB GPU plus 41 GB N-Gram-Tabelle im Hauptspeicher sind auf dem GB10 derselbe Speicher; das Rezept nennt fuer den GB10 nur die FP8-Fassung als passend. Gemessen wurde stattdessen Qwen4-35B-A3B-FP8."
 
   - name: "Qwen4-35B-A3B-FP8"
@@ -1505,7 +1505,7 @@ models:
     system_prompt: *default_system_prompt
     # Denkstufe: Standard high (Vorlage kennt nur off|low|high|xhigh). ABWEICHUNG
     # von der Hausregel "Denkstufe medium": Qwen4 hat kein medium, die Vorlage
-    # lehnt es ab. Entschieden 20.12.2026 (Michael): high bleibt.
+    # lehnt es ab. Entschieden 20.12.2026: high bleibt.
     notes: "2026-12-04 angelegt als Rueckfall fuer BF16. Rezept recipes.vllm.ai/Qwen/Qwen4-35B-A3B (dgx_spark_gb10, Standardvariante fp8), Image vllm/vllm-openai:qwen4; Sampling wie die BF16-Zeile. Abweichungen vom Rezept: GPU-Anteil 0,65 statt 0,75 (sonst neben 20,5 GB N-Gram-Tabelle nur wenige GB frei), Kontext 65536 statt auto. GEMESSEN Lauf 2026-12-04_2315 (Judge claude-sonnet-5): 70/98 = 71 %, 5 K.O., WARN, Halluzinationsquote 15 %, 39,5 tok/s (MTP), TTFT p50 168 ms, 114 min; mindestens 37 GB frei."
 
   - name: "Qwen4-35B-A3B-NVFP4"
@@ -1517,7 +1517,7 @@ models:
     system_prompt: *default_system_prompt
     # Denkstufe: Standard high (Vorlage kennt nur off|low|high|xhigh). ABWEICHUNG
     # von der Hausregel "Denkstufe medium": Qwen4 hat kein medium, die Vorlage
-    # lehnt es ab. Entschieden 20.12.2026 (Michael): high bleibt.
+    # lehnt es ab. Entschieden 20.12.2026: high bleibt.
     notes: "2026-12-17 angelegt. Checkpoint nvidia/Qwen4-35B-A3B-NVFP4 (Model Optimizer: geroutete Experten NVFP4, N-Gram-Tabelle FP8, Rest BF16, 46,9 GB). Rezept recipes.vllm.ai/Qwen/Qwen4-35B-A3B, Variante nvfp4 fuer dgx_spark_gb10 (Nightly-Image, KV nvfp4, Indexer fp8, MTP 3); das Rezept nennt dort den RedHatAI-Checkpoint. Sampling, Kontext 65536 und GPU-Anteil 0,65 wie die FP8-Zeile. GEMESSEN drei Laeufe (Judge claude-sonnet-5, Seed 0/1/2): 74/69/77 von 98, 7/10/6 K.O., Halluzinationsquote 21/27/18 %, Deutsch 2/1/2 von 4; 32 von 98 Urteilen kippen zwischen den Laeufen. Seite zeigt den mittleren Lauf 2026-12-17_2042 (74/98 = 76 %). Gegen FP8 (70/98, Wiederholungen 68-74) kein belegter Qualitaetsunterschied, die Spanne ueberlappt; Halluzinationsquote eher hoeher (FP8 15 %). Schneller: 59 tok/s Median (FP8 39,5), TTFT p50 110 ms (FP8 168), 86 min Laufzeit."
 
   - name: "NemoChonk-Nano-95B-A7B"
@@ -1531,7 +1531,7 @@ models:
     # vLLM-Erweiterung und geht ueber extra_body. reasoning_effort explizit auf
     # dem Standard "high" (Stufen low|high|max), wie die Karte es verlangt.
     # ABWEICHUNG von der Hausregel "Denkstufe medium": NemoChonk hat kein medium.
-    # Entschieden 20.12.2026 (Michael): high bleibt, die mittlere der drei Stufen.
+    # Entschieden 20.12.2026: high bleibt, die mittlere der drei Stufen.
     sampling:
       temperature: 1.0
       top_p: 1.0
@@ -1552,7 +1552,7 @@ models:
     # generation_config.json, die das Profil per --generation-config auto liest).
     # reasoning_effort "medium" (Stufen low|medium|high|xhigh), NICHT der
     # Kartenstandard xhigh. Hausregel seit 20.12.2026: Denkmodelle laufen fuer
-    # die Kohorte immer mit medium; wo es kein medium gibt, entscheidet Michael.
+    # die Kohorte immer mit medium; wo es kein medium gibt, wird einzeln entschieden.
     sampling:
       temperature: 1.0
       top_p: 0.95
