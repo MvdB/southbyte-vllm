@@ -653,6 +653,57 @@ saas:
     release_date: 2026-07
     license: "proprietär (API)"
     provider: Google
+  - name: Claude-Opus-5.6
+    release_date: 2026-12
+    license: "proprietär (API)"
+    provider: Anthropic
+  - name: Claude-Sonnet-5.6
+    release_date: 2026-12
+    license: "proprietär (API)"
+    provider: Anthropic
+  - name: GPT-6.2-sol
+    release_date: 2026-11
+    license: "proprietär (API)"
+    provider: OpenAI
+  - name: Gemini-4-Neon
+    release_date: 2026-11
+    license: "proprietär (API)"
+    provider: Google
+  - name: Gemini-Helium
+    release_date: 2026-12
+    license: "proprietär (API)"
+    provider: Google
+  - name: Muse-Ember-1.1
+    release_date: 2026-12
+    license: "proprietär (API)"
+    provider: Meta
+  - name: MiniMax-M4
+    release_date: 2026-12
+    license: "proprietär (API)"
+    provider: MiniMax
+  - name: Step-5
+    release_date: 2026-11
+    license: "proprietär (API)"
+    provider: StepFun
+  - name: GLM-5.4
+    hf_repo: zai-org/GLM-5.4
+    release_date: 2026-12
+    license: "proprietär (API)"
+    provider: Zhipu
+  - name: Qwen4-Max
+    release_date: 2026-11
+    license: "proprietär (API)"
+    provider: Alibaba
+  - name: DeepSeek-V4.1-Flash
+    hf_repo: deepseek-ai/DeepSeek-V4.1-Flash-1214
+    release_date: 2026-12
+    license: "proprietär (API)"
+    provider: DeepSeek
+  - name: Mistral-5-Flash
+    hf_repo: mistralai/NemoChonk-Flash-422B-A24B-Preview
+    release_date: 2026-12
+    license: "proprietär (API)"
+    provider: Mistral
   - name: Claude-Haiku-5.5
     release_date: 2026-10
     license: "proprietär (API)"

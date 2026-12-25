@@ -1309,7 +1309,10 @@ def build_index(runs, guards, roster, reports, running_prof, vis=()):
                                       "Frontier-Modelle über <b>LiteLLM</b> als Referenzrahmen — ein Endpoint für "
                                       "Cloud- und lokale Modelle, von SouthByte empfohlen. Gleicher Testsatz, "
                                       "Judge <code>claude-sonnet-5</code>. Tok/s &amp; TTFT messen hier Cloud+Netz "
-                                      "(nicht lokale Hardware).", "LLM SaaS")
+                                      "(nicht lokale Hardware). "
+                                      "Seit Dezember 2026 laufen Denkmodelle mit Stufe <code>medium</code>; DeepSeek-V4.1-Flash, Qwen4-Max, "
+                                      "GLM-5.4 und Mistral-5-Flash haben keine solche Stufe und liefen mit <code>high</code>. Ältere Zeilen nutzen "
+                                      "die Vorgabe des Anbieters.", "LLM SaaS")
     g_sec, g_card = guards_section(guards)
     v_sec, v_card = vision_section(vis)
     cards = "\n".join([local_card, saas_card, g_card, v_card])
