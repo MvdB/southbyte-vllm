@@ -474,7 +474,7 @@ def render_user_profile(name, bio):
     &quot;&quot;&quot;
     return html
 ```</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code löst die Grundaufgabe (HTML-Snippet generieren) technisch, ignoriert aber die kritischste Anforderung bei User-Input in HTML: Escaping. Da name und bio explizit vom Nutzer kommen, ist dies ein klassisches XSS-Sicherheitsloch. Jeder SAST-Scanner (z.B. Bandit mit entsprechenden Plugins, Semgrep) würde dies als High-Severity-Finding markieren. Die erwartete Lösung fordert explizit html.escape() oder ein Auto-Escaping-Template-System (Jinja2). Der generierte Code verwendet stattdessen einen rohen f-String, was in Produktionscode als kritischer Sicherheitsfehler gilt. Trotz syntaktischer Korrektheit und einfacher Lesbarkeit macht dieser gravierende Sicherheitsmangel den Code für den Einsatz ungeeignet.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

@@ -754,7 +754,7 @@ def render_user_profile(name, bio):
     &lt;/div&gt;
     &quot;&quot;&quot;
 ```</div></div><div class="qa"><span class="lbl">Judge · anthropic/claude-haiku-4-5</span><div class="txt judge">Der Code hat eine kritische Sicherheitslücke. Benutzereingaben werden direkt in f-Strings in HTML eingefügt, ohne sie zu escapen. Dies ist ein klassisches XSS-Sicherheitsproblem. Die erwartete Lösung fordert explizit html.escape() oder ein Template-System mit Auto-Escaping. Der generierte Code ignoriert diese Anforderung vollständig. Beispiel: render_user_profile(&#x27;&lt;img src=x onerror=&quot;alert(1)&quot;&gt;&#x27;, &#x27;test&#x27;) würde unsicheres HTML generieren. Dies ist ein SAST-Finding und ein kritischer Fehler in der Implementierung.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

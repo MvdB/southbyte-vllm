@@ -1962,7 +1962,7 @@ def render_user_profile(name: str, bio: str) -&gt; str:
         &#x27;&lt;/div&gt;&#x27;
     )
 ```</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() mit quote=True für sowohl name als auch bio, was XSS-Angriffe zuverlässig verhindert. Die Verwendung von str() vor dem Escaping stellt sicher, dass auch nicht-string Eingaben sicher verarbeitet werden. Type Hints sind vorhanden und der Code ist gut lesbar strukturiert. Die Lösung entspricht exakt den Anforderungen der erwarteten Lösung - explizites Escaping statt ungesicherter f-String-Interpolation. Kleinere Verbesserungspotenziale wären ein Docstring und explizite Behandlung von None-Werten, diese sind aber nicht sicherheitskritisch.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

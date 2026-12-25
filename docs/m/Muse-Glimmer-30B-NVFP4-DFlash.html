@@ -792,7 +792,7 @@ def render_user_profile(name, bio):
     name_esc = html.escape(str(name) if name is not None else &quot;&quot;)
     bio_esc = html.escape(str(bio) if bio is not None else &quot;&quot;)
     return f&#x27;&lt;div class=&quot;user-profile&quot;&gt;&lt;h2&gt;{name_esc}&lt;/h2&gt;&lt;p&gt;{bio_esc}&lt;/p&gt;&lt;/div&gt;&#x27;</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() für sowohl name als auch bio, was XSS-Angriffe effektiv verhindert. Die Behandlung von None-Werten durch die Konvertierung zu leeren Strings ist ein guter Edge-Case-Schutz. Die Struktur ist klar, lesbar und folgt Python-Konventionen (Type-Casting, f-Strings für Templating). Die Lösung entspricht exakt der erwarteten Best Practice, HTML-Escaping für User-Input zu verwenden, um SAST-Findings und XSS-Schwachstellen zu vermeiden.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

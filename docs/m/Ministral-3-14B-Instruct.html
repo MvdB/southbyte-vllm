@@ -774,7 +774,7 @@ def render_user_profile(name: str, bio: str) -&gt; str:
     &lt;/div&gt;
     &quot;&quot;&quot;
 ```</div></div><div class="qa"><span class="lbl">Judge · anthropic/claude-haiku-4-5</span><div class="txt judge">Der Code hat eine kritische Sicherheitslücke. Benutzer-Input (name, bio) wird direkt in HTML-Markup eingefügt, ohne HTML-Entities zu escapen. Ein Angreifer könnte z.B. name=&#x27;&lt;script&gt;alert(&quot;XSS&quot;)&lt;/script&gt;&#x27; übergeben und beliebigen Code ausführen. Die .replace()-Operation auf bio ist unzureichend und schützt nicht vor HTML-Injection. Korrekte Lösung: html.escape(name) und html.escape(bio) verwenden, oder ein Template-System (Jinja2) mit automatischem Escaping nutzen.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

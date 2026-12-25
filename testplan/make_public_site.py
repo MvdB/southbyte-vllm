@@ -330,9 +330,10 @@ CI_STYLE = """
  .modellist{columns:2;gap:1.5rem} .modellist a{display:block;padding:.15rem 0} @media(max-width:640px){.modellist{columns:1}}
 """
 
-_FOOTER = ('<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · '
+_FOOTER = ('<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · '
            f'Cross-Modality-Hub: <a href="{HUB_URL}">results.southbyte.de</a> · '
-           '<a href="https://southbyte.de">southbyte.de</a></footer>')
+           '<a href="https://southbyte.de">southbyte.de</a> · '
+           '<a href="https://southbyte.de/impressum.html">Impressum</a></footer>')
 
 
 def esc(x) -> str:

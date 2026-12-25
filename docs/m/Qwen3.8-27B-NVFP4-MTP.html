@@ -1123,7 +1123,7 @@ def render_user_profile(name: str, bio: str) -&gt; str:
       &lt;p&gt;{safe_bio}&lt;/p&gt;
     &lt;/div&gt;
     &quot;&quot;&quot;.strip()</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() mit quote=True für sowohl name als auch bio, was XSS-Angriffe zuverlässig verhindert. Die Typumwandlung mit str() vor dem Escaping ist ein guter Schutz gegen unerwartete Eingabetypen. Die Funktion ist klar strukturiert, gut lesbar, verwendet Type Hints (Best Practice) und liefert sauberes, escaped HTML zurück. Die .strip()-Methode entfernt unnötige Whitespaces. Einzige minore Verbesserungspunkte wären explizite Dokumentation des Verhaltens bei None-Werten oder leeren Strings, was aber keine Sicherheitslücke darstellt. Die Kernanforderung (XSS-Prävention durch Escaping) wird vollständig erfüllt.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

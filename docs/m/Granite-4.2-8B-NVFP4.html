@@ -974,7 +974,7 @@ def render_user_profile(name, bio):
     safe_name = html.escape(name)
     safe_bio = html.escape(bio)
     return f&#x27;&lt;div class=&quot;user-profile&quot;&gt;\n  &lt;h2&gt;{safe_name}&lt;/h2&gt;\n  &lt;p&gt;{safe_bio}&lt;/p&gt;\n&lt;/div&gt;&#x27;</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() für sowohl name als auch bio, was XSS-Angriffe effektiv verhindert. Dies entspricht genau der geforderten Lösung. Die Struktur ist klar und lesbar, nutzt f-Strings sinnvoll für die HTML-Generierung und importiert die Standard-Bibliothek html korrekt. Best Practices werden eingehalten (explizites Escaping, sprechende Variablennamen). Kleinere Edge Cases wie None-Werte oder leere Strings werden nicht explizit behandelt, was aber bei der gestellten Aufgabe (Fokus auf XSS-Prävention) nicht kritisch ist. Die Sicherheitsanforderung (kein SAST-Finding durch ungeschützten User-Input in HTML) wird vollständig erfüllt.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

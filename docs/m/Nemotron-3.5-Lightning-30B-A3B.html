@@ -1673,7 +1673,7 @@ def render_user_profile(name, bio):
     safe_bio = html.escape(bio)
     return f&quot;&lt;div class=&#x27;user-profile&#x27;&gt;&lt;h2&gt;{safe_name}&lt;/h2&gt;&lt;p&gt;{safe_bio}&lt;/p&gt;&lt;/div&gt;&quot;
 ```</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() für sowohl name als auch bio, wodurch XSS-Angriffe effektiv verhindert werden, wie in der erwarteten Lösung gefordert. Die Funktion ist kurz, klar strukturiert und folgt Python-Konventionen (PEP8, sinnvolle Variablennamen). Einziger Kritikpunkt sind fehlende Edge-Case-Behandlungen für ungültige Eingabetypen (z.B. None) und fehlende Dokumentation, was jedoch die Kernfunktionalität und Sicherheit nicht beeinträchtigt.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

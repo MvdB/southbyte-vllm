@@ -851,7 +851,7 @@ def render_user_profile(name: str, bio: str) -&gt; str:
         f&#x27;  &lt;p class=&quot;user-profile__bio&quot;&gt;{safe_bio}&lt;/p&gt;\n&#x27;
         &#x27;&lt;/div&gt;&#x27;
     )</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() mit quote=True für sowohl name als auch bio, was XSS-Angriffe effektiv verhindert. Dies entspricht genau der erwarteten Lösung. Die Funktion ist gut strukturiert, lesbar, nutzt Type Hints und eine klare HTML-Struktur mit sinnvollen CSS-Klassen. Edge Cases wie None-Werte werden nicht explizit behandelt, was zu einem TypeError führen würde, ist aber bei einfachen String-Parametern meist akzeptabel. Die Sicherheitsanforderung (Escaping von User-Input) wird vollständig erfüllt.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

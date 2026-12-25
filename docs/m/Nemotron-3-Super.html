@@ -681,7 +681,7 @@ def render_user_profile(name: str, bio: str) -&gt; str:
         &lt;h2 class=&quot;profile-name&quot;&gt;{safe_name}&lt;/h2&gt;
         &lt;p class=&quot;profile-bio&quot;&gt;{safe_bio}&lt;/p&gt;
 </div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() für sowohl name als auch bio, wodurch XSS-Angriffe durch HTML/Skript-Injection verhindert werden. Dies entspricht exakt der erwarteten Lösung. Der Code ist gut strukturiert, hat Type Hints, eine aussagekräftige Docstring und folgt Python-Konventionen. Einzige kleine Schwäche sind fehlende Validierungen für None-Werte, was aber für die Kernaufgabe (XSS-Prävention) nicht relevant ist.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

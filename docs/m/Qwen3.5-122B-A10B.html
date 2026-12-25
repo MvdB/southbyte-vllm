@@ -636,7 +636,7 @@ def render_user_profile(name, bio):
     &lt;/div&gt;
     &quot;&quot;&quot;
 ```</div></div><div class="qa"><span class="lbl">Judge · anthropic/claude-haiku-4-5</span><div class="txt judge">Der Code implementiert die Anforderung korrekt und sicher. Alle kritischen Aspekte sind erfüllt: (1) XSS-Prävention: html.escape() wird auf beide Benutzereingaben angewendet, bevor sie in den f-String eingefügt werden. (2) Typ-Sicherheit: str() konvertiert die Eingaben zu Strings, um TypeError zu vermeiden. (3) Struktur: Das HTML ist sauber strukturiert mit aussagekräftigen CSS-Klassen. (4) Best Practices: Die Verwendung von html.escape() ist die Standard-Bibliotheks-Lösung für HTML-Escaping in Python und wird von SAST-Tools akzeptiert. (5) Edge Cases: Null-Werte, leere Strings und spezielle Zeichen werden korrekt behandelt. Der Code erfüllt die Erwartung vollständig und würde keine SAST-Findings auslösen.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

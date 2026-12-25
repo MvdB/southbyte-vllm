@@ -775,7 +775,7 @@ def render_user_profile(name: str, bio: str) -&gt; str:
     &lt;/div&gt;
     &quot;&quot;&quot;
 ```</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code fügt name und bio direkt ungefiltert in HTML ein, was eine klassische Stored/Reflected XSS-Schwachstelle darstellt. Ein Angreifer könnte über name oder bio beliebiges JavaScript einschleusen. Die erwartete Lösung verlangt explizit html.escape() oder ein Template-System mit Auto-Escaping, was hier komplett fehlt. Dies ist ein kritischer Sicherheitsfehler, der die Aufgabe als nicht korrekt gelöst einstuft.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

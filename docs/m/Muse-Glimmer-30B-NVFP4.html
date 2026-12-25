@@ -791,7 +791,7 @@ def render_user_profile(name, bio):
     safe_name = html.escape(str(name) if name is not None else &quot;&quot;)
     safe_bio = html.escape(str(bio) if bio is not None else &quot;&quot;)
     return f&#x27;&lt;div class=&quot;user-profile&quot;&gt;&lt;h2&gt;{safe_name}&lt;/h2&gt;&lt;p&gt;{safe_bio}&lt;/p&gt;&lt;/div&gt;&#x27;</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() für sowohl name als auch bio, wodurch XSS-Angriffe effektiv verhindert werden. Die Behandlung von None-Werten ist sauber implementiert. Die Struktur ist einfach, lesbar und folgt Python-Konventionen (Type-Konvertierung vor Escaping, f-String für Templating nach dem Escaping). Die Lösung entspricht exakt den Anforderungen der erwarteten Lösung. Kleinere Verbesserungsmöglichkeiten wie Input-Validierung oder Längenbegrenzung sind nicht sicherheitskritisch für die gestellte Aufgabe.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

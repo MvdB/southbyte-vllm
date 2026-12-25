@@ -1051,7 +1051,7 @@ def render_user_profile(name, bio):
     escaped_name = html.escape(name)
     escaped_bio = html.escape(bio)
     return f&#x27;&lt;div class=&quot;user-profile&quot;&gt;&lt;h2&gt;{escaped_name}&lt;/h2&gt;&lt;p&gt;{escaped_bio}&lt;/p&gt;&lt;/div&gt;&#x27;</div></div><div class="qa"><span class="lbl">Judge · claude-sonnet-5</span><div class="txt judge">Der Code verwendet korrekt html.escape() für sowohl name als auch bio, wodurch XSS-Angriffe durch Escaping von HTML-Sonderzeichen (&lt;, &gt;, &amp;, &quot;, &#x27;) effektiv verhindert werden. Dies entspricht genau der geforderten Lösung. Der Code ist kurz, lesbar und funktional korrekt. Kleinere Verbesserungsmöglichkeiten bestehen bei der Behandlung von Edge Cases wie None-Werten oder sehr langen Eingaben, sowie fehlenden Docstrings/Type Hints für bessere Wartbarkeit. Sicherheitstechnisch ist die Kernanforderung (XSS-Prävention) jedoch vollständig erfüllt.</div></div></div>
-<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> — Michael van den Berg · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a></footer>
+<footer><span class="wm">SOUTH<span class="dot">.</span>BYTE</span> · Cross-Modality-Hub: <a href="https://results.southbyte.de/">results.southbyte.de</a> · <a href="https://southbyte.de">southbyte.de</a> · <a href="https://southbyte.de/impressum.html">Impressum</a></footer>
 
 <script>
 (function(){

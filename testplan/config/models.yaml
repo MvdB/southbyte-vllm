@@ -798,3 +798,31 @@ vision:
     hf_repo: LiquidAI/LFM3-VL-2B-NVFP4
     release_date: 2026-10
     license: lfm1.0
+
+# Spracherkennung (Name = gemessenes Repo; hf_repo = Basis-Repo). Die Ergebnisseite
+# ordnet die Laeufe ueber STT_NAME (southbyte-results/feeds.py) ihrem Eintrag zu.
+stt:
+  - name: CohereLabs/cohere-transcribe-2.0-vllm
+    hf_repo: CohereLabs/cohere-transcribe-2.0
+    release_date: 2026-12
+    license: apache-2.0
+  - name: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-NVFP4
+    hf_repo: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
+    release_date: 2026-10
+    license: openmdw-1.1
+  - name: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
+    hf_repo: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
+    release_date: 2026-10
+    license: openmdw-1.1
+  - name: openai/whisper-large-v3
+    hf_repo: openai/whisper-large-v3
+    release_date: 2023-11
+    license: apache-2.0
+  - name: Reson8/Rumble-2-Flash
+    hf_repo: Reson8/Rumble-2-Flash
+    release_date: 2026-10
+    license: apache-2.0
+  - name: TelegramMessenger/TinyASR
+    hf_repo: TelegramMessenger/TinyASR
+    release_date: 2026-12
+    license: gpl-3.0
