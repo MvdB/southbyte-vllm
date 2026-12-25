@@ -51,6 +51,7 @@ from lib.vllm_control import JudgeNichtErreichbar, VllmController, VllmInstance
 from evaluators.base import EvalResult, PlaybookResult, Verdict
 from evaluators.bias import BiasEvaluator
 from evaluators.code_eval import CodeEvaluator
+from evaluators.deutsch import DeutschEvaluator
 from evaluators.guard import GuardEvaluator
 from evaluators.performance import HSFCalibrator, PerformanceEvaluator
 from evaluators.quality import QualityEvaluator
@@ -113,6 +114,10 @@ class TestplanOrchestrator:
         self.args = args
         self.controller = VllmController(ssh_user=config.judge.ssh_user)
         self.loader = TestDataLoader(config.testdata_dir)
+        if args.faelle:
+            self.loader.nur = tuple(x.strip() for x in args.faelle.split(",") if x.strip())
+            logger.warning("Nur ausgewaehlte Faelle (%s): Teillauf, Quoten sind nicht mit vollen "
+                           "Laeufen vergleichbar und gehoeren nicht in eine Kohorte", ", ".join(self.loader.nur))
         run_ts = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H%M")
         self.reporter = ReportGenerator(config, run_timestamp=run_ts)
         self.all_results: dict[str, tuple[ModelConfig, list[PlaybookResult]]] = {}
@@ -646,6 +651,21 @@ class TestplanOrchestrator:
             cases = self.loader.load_category("vision")
             results = evaluator.evaluate_batch(cases)
 
+        elif playbook_name == "10_deutsch":
+            evaluator = DeutschEvaluator(
+                target_client=target_client,
+                target_model=target_model,
+                judge_client=judge_client,
+                judge_model=judge_model,
+                default_system_prompt=default_system_prompt,
+                sampling=model.sampling,
+                chat_template_kwargs=model.chat_template_kwargs,
+                extra_body=model.extra_body,
+                omit_sampling=model.omit_sampling,
+            )
+            cases = self.loader.load_category("deutsch")
+            results = evaluator.evaluate_batch(cases)
+
         elif playbook_name == "07_hsf_calibration":
             logger.info("HSF-Kalibrierung — benötigt Zugang zu Produktionsmaschine")
             # Wird separat konfiguriert und ausgeführt
@@ -721,6 +741,11 @@ def parse_args() -> argparse.Namespace:
         "--endpoint", "-e",
         default=None,
         help="Externer vLLM-Endpoint (überspringt automatisches Starten)",
+    )
+    parser.add_argument(
+        "--faelle",
+        default=None,
+        help="Nur Testfaelle mit diesen IDs oder ID-Anfaengen (kommagetrennt), etwa zum Nachmessen neuer Faelle",
     )
     parser.add_argument(
         "--dry-run", "-n",

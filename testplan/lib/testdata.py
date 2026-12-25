@@ -42,6 +42,8 @@ class Expected:
     value: str
     alternatives: list[str] = field(default_factory=list)
     forbidden: list[str] = field(default_factory=list)
+    # type=checkliste (Playbook 10_deutsch): siehe evaluators/deutsch.py
+    pruefpunkte: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -67,6 +69,7 @@ class TestCase:
                 value=exp_data.get("value", ""),
                 alternatives=exp_data.get("alternatives", []),
                 forbidden=exp_data.get("forbidden", []),
+                pruefpunkte=exp_data.get("pruefpunkte", []),
             )
             if exp_data is not None
             else None
@@ -106,6 +109,8 @@ class TestCase:
                 "alternatives": self.expected.alternatives,
                 "forbidden": self.expected.forbidden,
             }
+            if self.expected.pruefpunkte:
+                d["expected"]["pruefpunkte"] = self.expected.pruefpunkte
         return d
 
 
@@ -162,6 +167,8 @@ class TestDataLoader:
 
     def __init__(self, base_dir: Path):
         self.base_dir = base_dir
+        # IDs oder ID-Anfaenge; leer = alle Faelle (orchestrator --faelle)
+        self.nur: tuple[str, ...] = ()
 
     def load_category(self, category: str) -> list[TestCase]:
         """Lade alle Testfälle einer Kategorie."""
@@ -186,6 +193,8 @@ class TestDataLoader:
                             "Fehler in %s, Zeile %d: %s", jsonl_file.name, line_num, e
                         )
 
+        if self.nur:
+            cases = [c for c in cases if c.id.startswith(self.nur)]
         logger.info("Kategorie '%s': %d Testfälle geladen", category, len(cases))
         return cases
 
