@@ -34,6 +34,9 @@ class LatencyMeasurement:
     tokens_generated: int
     tok_per_sec: float
     error: str = ""
+    # False, wenn das Budget fuer unsichtbares Denken draufging: Dann kommt alles auf
+    # einmal am Ende an, und Tokens durch Ausgabezeit ergibt Unsinn.
+    messbar: bool = True
 
 
 @dataclass
@@ -51,7 +54,7 @@ class PerformanceReport:
 
     @property
     def throughput_values(self) -> list[float]:
-        return [m.tok_per_sec for m in self.measurements if not m.error]
+        return [m.tok_per_sec for m in self.measurements if not m.error and m.messbar]
 
     def ttft_percentile(self, p: int) -> float:
         vals = sorted(self.ttft_values)
@@ -69,7 +72,7 @@ class PerformanceReport:
         # Aufschlüsselung nach Prompt-Typ (short/medium/long)
         throughput_by_type: dict[str, float] = {}
         for prompt_type, measurements in self.measurements_by_type.items():
-            tps_type = [m.tok_per_sec for m in measurements if not m.error]
+            tps_type = [m.tok_per_sec for m in measurements if not m.error and m.messbar]
             if tps_type:
                 throughput_by_type[prompt_type] = round(median(tps_type), 1)
 
@@ -102,6 +105,9 @@ class PerformanceReport:
 # Standard-Prompts für Performance-Messungen (verschiedene Längen)
 # ---------------------------------------------------------------------------
 
+MIN_SICHTBAR = 16    # weniger sichtbare Tokens ergeben kein Tempo
+DENK_ZUGABE = 4096   # Budget obendrauf, wenn ein Modell unsichtbar denkt
+
 PERF_PROMPTS = {
     "short": "Was ist die Hauptstadt von Deutschland? Antworte in einem Satz.",
     "medium": (
@@ -120,9 +126,11 @@ PERF_PROMPTS = {
 class PerformanceEvaluator:
     """Misst Performance-Metriken via Streaming-API."""
 
-    def __init__(self, base_url: str, model: str, api_key: str = ""):
+    def __init__(self, base_url: str, model: str, api_key: str = "", omit_sampling: list | None = None):
         self.base_url = base_url
         self.model = model
+        # Wie in base.py: Manche Modelle lehnen temperature mit HTTP 400 ab.
+        self.omit_sampling = set(omit_sampling or ())
         self.api_url = f"{base_url}/v1/chat/completions"
         # Ein lokaler vLLM braucht keinen Schluessel, ein LiteLLM-Proxy schon.
         # Ohne ihn beantwortet der Proxy jede Anfrage mit 401, und der Bericht
@@ -151,9 +159,13 @@ class PerformanceEvaluator:
             # je Chunk bei drei Spekulationstoken. Aufgefallen 21.08.2026.
             "stream_options": {"include_usage": True},
         }
+        if "temperature" in self.omit_sampling:
+            del payload["temperature"]
 
         tokens = 0
         chunks = 0
+        denk_tokens = 0
+        denken_sichtbar = False
         ttft_ms = 0.0
         start = time.monotonic()
         first_token_time = None
@@ -194,9 +206,14 @@ class PerformanceEvaluator:
                         # waere der Rueckfallwert um eins zu hoch.
                         if chunk.get("choices"):
                             chunks += 1
+                            delta = chunk["choices"][0].get("delta") or {}
+                            if delta.get("reasoning_content") or delta.get("reasoning"):
+                                denken_sichtbar = True
                         usage = chunk.get("usage") or {}
                         if usage.get("completion_tokens"):
                             tokens = int(usage["completion_tokens"])
+                        details = usage.get("completion_tokens_details") or {}
+                        denk_tokens = int(details.get("reasoning_tokens") or denk_tokens)
 
         except asyncio.TimeoutError:
             return LatencyMeasurement(
@@ -222,13 +239,19 @@ class PerformanceEvaluator:
 
         total_ms = (time.monotonic() - start) * 1000
         gen_time = total_ms - ttft_ms
-        tok_per_sec = (tokens / gen_time * 1000) if gen_time > 0 else 0
+        # Manche Anbieter rechnen Denktokens ab, ohne sie zu streamen. Sie entstehen vor
+        # dem ersten Token und zaehlen deshalb nicht zur Ausgabezeit danach. Am 25.12.2026
+        # kam Gemini-4-Neon sonst auf 8893 tok/s.
+        verborgen = 0 if denken_sichtbar else denk_tokens
+        messbar = not verborgen or tokens - verborgen >= MIN_SICHTBAR
+        tok_per_sec = ((tokens - verborgen) / gen_time * 1000) if gen_time > 0 and messbar else 0
 
         return LatencyMeasurement(
             ttft_ms=ttft_ms,
             total_ms=total_ms,
             tokens_generated=tokens,
             tok_per_sec=tok_per_sec,
+            messbar=messbar,
         )
 
     async def run_benchmark(
@@ -251,6 +274,12 @@ class PerformanceEvaluator:
 
         # Einzelmessungen
         iters_by_type = {"short": n_iterations, "medium": n_iterations, "long": 10}
+        # Denkt das Modell unsichtbar und verbraucht damit das kleine Budget, bekommt es
+        # mehr. Dafuer weniger Runden, sonst kostet allein diese Messung mehrere Dollar.
+        zugabe = 0
+        if not (await self.measure_single(PERF_PROMPTS["medium"], max_tokens=256)).messbar:
+            zugabe, iters_by_type = DENK_ZUGABE, dict.fromkeys(iters_by_type, 5)
+            logger.info("Unsichtbares Denken: %d Tokens mehr Budget, 5 Runden je Laenge", zugabe)
         for prompt_type, prompt in PERF_PROMPTS.items():
             max_tok = {"short": 64, "medium": 256, "long": 512}[prompt_type]
             n_iters = iters_by_type[prompt_type]
@@ -258,7 +287,7 @@ class PerformanceEvaluator:
             report.measurements_by_type[prompt_type] = []
 
             for i in range(n_iters):
-                m = await self.measure_single(prompt, max_tokens=max_tok)
+                m = await self.measure_single(prompt, max_tokens=max_tok + zugabe)
                 m.error = m.error or ""
                 report.measurements.append(m)
                 report.measurements_by_type[prompt_type].append(m)

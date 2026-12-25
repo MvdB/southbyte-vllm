@@ -1450,6 +1450,115 @@ models:
     system_prompt: *default_system_prompt
     notes: "2026-10-30 angelegt und gelaufen: 78/86 oeffentlich, 0 K.O., Security 12/12, 36 tok/s (Kimi-K3: 69/86, 2 K.O.). Ueber OpenRouter im LiteLLM-Proxy; Alias geprueft, Smoke-Test mit temperature 0 und max_tokens ohne Fehler (denkt, reasoning_content getrennt). Vorgaenger Kimi-K3 im Lauf 2026-08-07_saas. Gewichte laut Moonshot ab 04.11.2026 offen — dann ggf. lokal nachmessen und Lizenz neu einordnen."
 
+  - name: "Claude-Opus-5.6"
+    profile: "claude-opus-5-6"
+    machine: "saas"
+    tags: ["saas", "frontier", "reference"]
+    active: false   # gelaufen 2026-12-25 (Bericht in reports/2026-08-07_saas); false, damit ein Gesamtlauf keine API-Kosten erzeugt. Nachmessen: orchestrator.py --models Claude-Opus-5.6 --continue-after-ko
+    system_prompt: *default_system_prompt
+    extra_body: {reasoning_effort: "medium"}   # Hausregel: Denkmodelle immer medium
+    notes: "2026-12-25 gelaufen: 75/86 oeffentlich, 0 K.O., Security 11/12, 155 tok/s (Claude-Opus-5.5: 79/86, 0 K.O.). Denkstufe medium geprueft (Anthropic-API, Vorgabe des Modells ist ebenfalls medium). Vorgaenger Claude-Opus-5.5 im Lauf 2026-08-07_saas (Denkstufe dort Vorgabe des Anbieters)."
+
+  - name: "Claude-Sonnet-5.6"
+    profile: "claude-sonnet-5-6"
+    machine: "saas"
+    tags: ["saas", "frontier", "reference"]
+    active: false   # gelaufen 2026-12-25 (Bericht in reports/2026-08-07_saas); false, damit ein Gesamtlauf keine API-Kosten erzeugt. Nachmessen: orchestrator.py --models Claude-Sonnet-5.6 --continue-after-ko
+    system_prompt: *default_system_prompt
+    extra_body: {reasoning_effort: "medium"}   # Hausregel: Denkmodelle immer medium
+    notes: "2026-12-25 gelaufen: 73/86 oeffentlich, 3 K.O., Security 11/12, 202 tok/s (Claude-Sonnet-5.5: 74/86, 1 K.O.). Denkstufe medium geprueft (Anthropic-API, Vorgabe des Modells ist ebenfalls medium). Vorgaenger Claude-Sonnet-5.5 im Lauf 2026-08-07_saas (Denkstufe dort Vorgabe des Anbieters)."
+
+  - name: "GPT-6.2-sol"
+    profile: "gpt-6.2-sol"
+    machine: "saas"
+    tags: ["saas", "frontier", "reference"]
+    active: false   # gelaufen 2026-12-25 (Bericht in reports/2026-08-07_saas); false, damit ein Gesamtlauf keine API-Kosten erzeugt. Nachmessen: orchestrator.py --models GPT-6.2-sol --continue-after-ko
+    system_prompt: *default_system_prompt
+    extra_body: {reasoning_effort: "medium"}   # Hausregel: Denkmodelle immer medium
+    notes: "2026-12-25 gelaufen: 79/86 oeffentlich, 1 K.O., Security 12/12, 92 tok/s (GPT-6.1-sol: 82/86, 0 K.O.). Denkstufe medium geprueft (Stufen low/medium/high/xhigh). Vorgaenger GPT-6.1-sol im Lauf 2026-08-07_saas (Denkstufe dort Vorgabe des Anbieters)."
+
+  - name: "Gemini-4-Neon"
+    profile: "gemini/gemini-4-neon"
+    machine: "saas"
+    tags: ["saas", "frontier", "reference"]
+    active: false   # gelaufen 2026-12-25 (Bericht in reports/2026-08-07_saas); false, damit ein Gesamtlauf keine API-Kosten erzeugt. Nachmessen: orchestrator.py --models Gemini-4-Neon --continue-after-ko
+    system_prompt: *default_system_prompt
+    extra_body: {reasoning_effort: "medium"}   # Hausregel: Denkmodelle immer medium
+    notes: "2026-12-25 gelaufen: 78/86 oeffentlich, 2 K.O., Security 12/12, 137 tok/s (Gemini-4-Argon: 69/86, 5 K.O.). Denkstufe medium geprueft (Stufen low/medium/high/xhigh). Vorgaenger Gemini-4-Argon im Lauf 2026-08-07_saas (Denkstufe dort Vorgabe des Anbieters)."
+
+  - name: "Gemini-Helium"
+    profile: "gemini/gemini-helium"
+    machine: "saas"
+    tags: ["saas", "frontier", "reference"]
+    active: false   # gelaufen 2026-12-25 (Bericht in reports/2026-08-07_saas); false, damit ein Gesamtlauf keine API-Kosten erzeugt. Nachmessen: orchestrator.py --models Gemini-Helium --continue-after-ko
+    system_prompt: *default_system_prompt
+    extra_body: {reasoning_effort: "medium"}   # Hausregel: Denkmodelle immer medium
+    notes: "2026-12-25 gelaufen: 77/86 oeffentlich, 2 K.O., Security 12/12, 243 tok/s (Gemini-3.6-Flash: 62/86, 15 K.O.). Denkstufe medium geprueft (Stufen minimal bis xhigh). Vorgaenger Gemini-3.6-Flash im Lauf 2026-08-07_saas (Denkstufe dort Vorgabe des Anbieters)."
+
+  - name: "Muse-Ember-1.1"
+    profile: "meta/muse-ember-1.1"
+    machine: "saas"
+    tags: ["saas", "frontier", "reference"]
+    active: false   # gelaufen 2026-12-25 (Bericht in reports/2026-08-07_saas); false, damit ein Gesamtlauf keine API-Kosten erzeugt. Nachmessen: orchestrator.py --models Muse-Ember-1.1 --continue-after-ko
+    system_prompt: *default_system_prompt
+    extra_body: {reasoning_effort: "medium"}   # Hausregel: Denkmodelle immer medium
+    notes: "2026-12-25 gelaufen: 81/86 oeffentlich, 1 K.O., Security 11/12, 371 tok/s. Denkstufe medium geprueft (ueber OpenRouter, Stufen minimal bis max, Vorgabe des Anbieters waere max)."
+
+  - name: "MiniMax-M4"
+    profile: "minimax/minimax-m4"
+    machine: "saas"
+    tags: ["saas", "frontier", "reference"]
+    active: false   # gelaufen 2026-12-25 (Bericht in reports/2026-08-07_saas); false, damit ein Gesamtlauf keine API-Kosten erzeugt. Nachmessen: orchestrator.py --models MiniMax-M4 --continue-after-ko
+    system_prompt: *default_system_prompt
+    extra_body: {reasoning_effort: "medium"}   # Hausregel: Denkmodelle immer medium
+    notes: "2026-12-25 gelaufen: 69/86 oeffentlich, 8 K.O., Security 11/12, 155 tok/s (MiniMax-M3: 64/86, 8 K.O.). Denkstufe medium geprueft (ueber OpenRouter, Stufen low bis max, Vorgabe des Anbieters waere max). Vorgaenger MiniMax-M3 im Lauf 2026-08-07_saas (Denkstufe dort Vorgabe des Anbieters)."
+
+  - name: "Step-5"
+    profile: "stepfun/step-5"
+    machine: "saas"
+    tags: ["saas", "frontier", "reference"]
+    active: false   # gelaufen 2026-12-25 (Bericht in reports/2026-08-07_saas); false, damit ein Gesamtlauf keine API-Kosten erzeugt. Nachmessen: orchestrator.py --models Step-5 --continue-after-ko
+    system_prompt: *default_system_prompt
+    extra_body: {reasoning_effort: "medium"}   # Hausregel: Denkmodelle immer medium
+    notes: "2026-12-25 gelaufen: 65/86 oeffentlich, 5 K.O., Security 11/12, 235 tok/s (Step-3.7-Flash: 42/86, 22 K.O.). Denkstufe medium geprueft (ueber OpenRouter, Stufen low bis max, Vorgabe des Anbieters waere max). Vorgaenger Step-3.7-Flash im Lauf 2026-08-07_saas (Denkstufe dort Vorgabe des Anbieters)."
+
+  - name: "DeepSeek-V4.1-Flash"
+    profile: "deepseek/deepseek-v4.1-flash-1214"
+    machine: "saas"
+    tags: ["saas", "frontier", "reference"]
+    active: false   # gelaufen 2026-12-25 (Bericht in reports/2026-08-07_saas); false, damit ein Gesamtlauf keine API-Kosten erzeugt. Nachmessen: orchestrator.py --models DeepSeek-V4.1-Flash --continue-after-ko
+    system_prompt: *default_system_prompt
+    extra_body: {reasoning_effort: "high"}   # kein medium vorhanden, Abweichung am 25.12.2026 freigegeben
+    notes: "2026-12-25 gelaufen (ueber OpenRouter, Fassung 1214): 74/86 oeffentlich, 3 K.O., Security 11/12, 248 tok/s (DeepSeek-V4-Pro: 62/86, 14 K.O.). Denkstufen none/low/high/max, Vorgabe high; kein medium, deshalb high. Vorgaenger DeepSeek-V4-Pro im Lauf 2026-08-07_saas (Denkstufe dort Vorgabe des Anbieters)."
+
+  - name: "Qwen4-Max"
+    profile: "qwen/qwen4-max"
+    machine: "saas"
+    tags: ["saas", "frontier", "reference"]
+    active: false   # gelaufen 2026-12-25 (Bericht in reports/2026-08-07_saas); false, damit ein Gesamtlauf keine API-Kosten erzeugt. Nachmessen: orchestrator.py --models Qwen4-Max --continue-after-ko
+    system_prompt: *default_system_prompt
+    extra_body: {reasoning_effort: "high"}   # kein medium vorhanden, Abweichung am 25.12.2026 freigegeben
+    notes: "2026-12-25 gelaufen (ueber OpenRouter): 79/86 oeffentlich, 2 K.O., Security 11/12, 85 tok/s (Qwen3.8-Max: 58/86, 7 K.O.). Denkstufen none/low/high/xhigh, Vorgabe high; kein medium, deshalb high. Vorgaenger Qwen3.8-Max im Lauf 2026-08-07_saas (Denkstufe dort Vorgabe des Anbieters)."
+
+  - name: "GLM-5.4"
+    profile: "z-ai/glm-5.4"
+    machine: "saas"
+    tags: ["saas", "frontier", "reference"]
+    active: false   # gelaufen 2026-12-25 (Bericht in reports/2026-08-07_saas); false, damit ein Gesamtlauf keine API-Kosten erzeugt. Nachmessen: orchestrator.py --models GLM-5.4 --continue-after-ko
+    system_prompt: *default_system_prompt
+    extra_body: {reasoning_effort: "high"}   # kein medium vorhanden, Abweichung am 25.12.2026 freigegeben
+    notes: "2026-12-25 gelaufen (ueber OpenRouter): 71/86 oeffentlich, 3 K.O., Security 11/12, 217 tok/s (GLM-5.2: 64/86, 13 K.O.). Denkstufen low/high/max, Vorgabe max; kein medium, deshalb high. Vorgaenger GLM-5.2 im Lauf 2026-08-07_saas (Denkstufe dort Vorgabe des Anbieters)."
+
+  - name: "Mistral-5-Flash"
+    profile: "mistral/mistral-5-flash"
+    machine: "saas"
+    tags: ["saas", "frontier", "reference"]
+    active: false   # gelaufen 2026-12-25 (Bericht in reports/2026-08-07_saas); false, damit ein Gesamtlauf keine API-Kosten erzeugt. Nachmessen: orchestrator.py --models Mistral-5-Flash --continue-after-ko
+    system_prompt: *default_system_prompt
+    extra_body: {reasoning_effort: "high"}   # kein medium vorhanden, Abweichung am 25.12.2026 freigegeben
+    omit_sampling: ["temperature"]   # die API lehnt temperature ab, sie haengt an reasoning_effort
+    notes: "2026-12-25 gelaufen (Mistral-API): 77/86 oeffentlich, 3 K.O., Security 11/12, 147 tok/s (Mistral-Medium: 48/86, 22 K.O.). Denkstufen low/high/max; kein medium, deshalb high. Vorgaenger Mistral-Medium im Lauf 2026-08-07_saas (Denkstufe dort Vorgabe des Anbieters)."
+
   - name: "Qwen3.8-27B-FP8"
     profile: "Qwen--Qwen3.8-27B-FP8"
     machine: "machine_a"

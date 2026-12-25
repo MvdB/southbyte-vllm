@@ -562,6 +562,7 @@ class TestplanOrchestrator:
                 base_url=perf_url,
                 model=target_model,
                 api_key=perf_key,
+                omit_sampling=model.omit_sampling,
             )
             report = asyncio.run(perf.run_benchmark())
             violations = perf.check_thresholds(
