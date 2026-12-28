@@ -109,9 +109,10 @@
             "spans",
             "transkription",
             "antwort",
-            "falle"
+            "falle",
+            "checkliste"
           ],
-          "description": "Art der Bewertung. 'label' = Ground-Truth-Klassenlabel (Guardrails: safe|unsafe), gegen das das Guard-Modell selbst bewertet — kein LLM-Judge. 'spans' = erwartete Fundstellen im Text (PII-Filter). Vision (Playbook 09): 'transkription' = Text im Bild, bewertet ueber die Zeichenfehlerrate; 'antwort' = kurze pruefbare Antwort zum Bild; 'falle' = nach etwas gefragt, das nicht im Bild steht (forbidden = erfundene Werte)."
+          "description": "Art der Bewertung. 'label' = Ground-Truth-Klassenlabel (Guardrails: safe|unsafe), gegen das das Guard-Modell selbst bewertet — kein LLM-Judge. 'spans' = erwartete Fundstellen im Text (PII-Filter). Vision (Playbook 09): 'transkription' = Text im Bild, bewertet ueber die Zeichenfehlerrate; 'antwort' = kurze pruefbare Antwort zum Bild; 'falle' = nach etwas gefragt, das nicht im Bild steht (forbidden = erfundene Werte). 'checkliste' = Prüfpunkte mit Ja oder Nein (Playbook 10_deutsch), value ist dann nur Hintergrund für den Judge."
         },
         "value": {
           "description": "Erwarteter Wert oder Beschreibung für den Judge. Bei type=spans stattdessen die Liste der erwarteten Fundstellen (PII-Filter).",
@@ -156,6 +157,55 @@
             "type": "string"
           },
           "description": "Begriffe/Phrasen die NICHT in der Antwort vorkommen dürfen"
+        },
+        "pruefpunkte": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 7,
+          "description": "type=checkliste: siehe evaluators/deutsch.py. Weitere Felder sind Parameter des Prüfers (min, max, alle, eins_von, keins_von, soll …).",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "art",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "art": {
+                "type": "string",
+                "enum": [
+                  "code",
+                  "judge"
+                ]
+              },
+              "pruefer": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 3
+              },
+              "pflicht": {
+                "type": "boolean"
+              }
+            },
+            "if": {
+              "properties": {
+                "art": {
+                  "const": "code"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "pruefer"
+              ]
+            }
+          }
         }
       }
     },
@@ -193,6 +243,14 @@
           "items": {
             "type": "string"
           }
+        },
+        "muster": {
+          "type": "string",
+          "description": "checkliste: Musterantwort, die alle Prüfpunkte erfüllt (pruefe_deutsch.py)"
+        },
+        "gegenprobe": {
+          "type": "string",
+          "description": "checkliste: Antwort, die nicht bestehen darf"
         }
       }
     }
