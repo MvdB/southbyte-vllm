@@ -607,6 +607,11 @@ tts_engine:
     hf_repo: LiquidAI/LFM3-Audio-2B
     release_date: 2026-09
     license: lfm1.0
+  - name: neuphonic/neutts-mini-1
+    hf_repo: neuphonic/neutts-mini-1
+    release_date: 2026-12
+    # Kommerziell nur unter 1 Mio. USD Jahresumsatz (Lizenz, Abschnitt 5).
+    license: neutts-open-license-1.1
 
 saas:
   - name: Claude-Haiku-4.5
